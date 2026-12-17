@@ -1,931 +1,205 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b0d">
-<meta name="description" content="FARANO — Advanced Scientific Discovery Platform">
-<title>FARANO | Beyond Today's Knowledge</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03070d">
+<meta name="description" content="FARANO؛ پلتفرم تعاملی آموزش علوم هسته‌ای، انرژی صلح‌آمیز، آزمایشگاه مجازی و کاوش داده‌های علمی.">
+<title>FARANO | فراتر از دانش امروز</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <style>
-:root{
---bg:#070b0d;--panel:#0d1619;--panel2:#122024;--panel3:#182a2d;
---gold:#e9b949;--gold2:#f8df9b;--teal:#00c9b7;
---text:#edf5f2;--muted:#8da39e;--line:rgba(220,240,235,.10);
---danger:#ff7777;--green:#32d69b;--shadow:0 20px 70px #0008;
---radius:20px;
-}
+:root{--bg:#03070d;--bg2:#07121d;--panel:rgba(7,19,30,.88);--panel2:#0b1c2a;--gold:#e9b94f;--gold2:#ffd978;--cyan:#13cbe0;--blue:#087db4;--text:#f4f7fb;--muted:#a6b6c6;--line:rgba(137,190,218,.22);--shadow:0 20px 70px #0009}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif;line-height:1.8;overflow-x:hidden}
-button,input,textarea,select{font:inherit}
-button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
-button{color:inherit}
-body.light{
---bg:#edf2ef;--panel:#fff;--panel2:#f4f7f5;--panel3:#e6eeea;
---text:#142220;--muted:#61736d;--line:rgba(20,50,40,.12);
---shadow:0 20px 60px #253c3018;
-}
-::-webkit-scrollbar{width:7px}
-::-webkit-scrollbar-thumb{background:#36514c;border-radius:20px}
-.container{width:min(1320px,calc(100% - 38px));margin:auto}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
-.gold{color:var(--gold)}
-.teal{color:var(--teal)}
-.small{font-size:11px}
-.kicker{font-size:10px;color:var(--teal);letter-spacing:2px;font-weight:800}
-.page-title{font-size:clamp(25px,4vw,39px);font-weight:900;margin:8px 0}
-.page-desc{color:var(--muted);font-size:13px;max-width:760px}
-.btn{
-border:1px solid var(--line);border-radius:12px;padding:10px 16px;
-background:var(--panel2);font-size:12px;font-weight:700;
-display:inline-flex;align-items:center;justify-content:center;gap:9px;
-transition:.25s
-}
-.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
-.btn.gold-btn{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#17140b;border:0}
-.btn.teal-btn{background:rgba(0,201,183,.12);color:var(--teal);border-color:rgba(0,201,183,.25)}
-.btn.danger{color:var(--danger)}
-.icon-btn{
-width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
-background:var(--panel);display:grid;place-items:center
-}
-.icon-btn:hover{color:var(--gold);border-color:var(--gold)}
-.topbar{
-position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);
-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)
-}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-icon{
-width:43px;height:43px;border-radius:14px;display:grid;place-items:center;
-background:linear-gradient(145deg,#293b32,#101d1c);border:1px solid #b78f3b;
-color:var(--gold);font-size:21px
-}
-.brand-name{font-weight:900;letter-spacing:2px;font-size:19px;line-height:1.3}
-.brand-sub{font-size:8px;color:var(--muted);letter-spacing:1.3px}
-.nav-right,.nav-left{display:flex;align-items:center;gap:10px}
-.nav-links{display:flex;gap:22px}
-.nav-links button{border:0;background:none;color:var(--muted);font-size:11px}
-.nav-links button:hover{color:var(--gold)}
-.menu-toggle{display:none}
-.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:60px}
-.sidebar{
-position:sticky;top:95px;height:calc(100dvh - 115px);overflow-y:auto;
-background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-padding:16px
-}
-.side-label{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin:17px 10px 8px}
-.side-link{
-width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;
-border-radius:11px;background:none;border:0;text-align:right;color:var(--muted);
-font-size:11px;transition:.2s
-}
-.side-link i{width:19px;text-align:center;color:var(--teal)}
-.side-link:hover,.side-link.active{background:rgba(233,185,73,.09);color:var(--gold)}
-.side-link.active i{color:var(--gold)}
-.main{min-width:0}
-.content-header{
-display:flex;justify-content:space-between;align-items:center;gap:15px;
-margin-bottom:22px
-}
-.breadcrumb{font-size:10px;color:var(--muted)}
-.header-actions{display:flex;gap:8px}
-.hero{
-min-height:380px;border:1px solid rgba(233,185,73,.2);
-border-radius:25px;overflow:hidden;position:relative;
-background:
-radial-gradient(ellipse at 75% 50%,rgba(0,201,183,.17),transparent 30%),
-radial-gradient(ellipse at 75% 60%,rgba(233,185,73,.13),transparent 42%),
-linear-gradient(115deg,#0a1214,#122123 60%,#0b1415);
-display:flex;align-items:center;padding:45px
-}
-.hero:after{
-content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
-background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);
-background-size:45px 45px
-}
-.hero-copy{position:relative;z-index:2;max-width:650px}
-.hero h1{font-size:clamp(39px,6vw,72px);line-height:1.3;font-weight:900;margin:15px 0}
-.hero h1 span{display:block;background:linear-gradient(90deg,#ffe4a3,#e9b949,#00c9b7);background-clip:text;color:transparent}
-.hero p{font-size:13px;color:#a8bbb5;max-width:540px;line-height:2.3}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.hero-atom{
-position:absolute;left:8%;top:50%;transform:translateY(-50%);
-font-size:180px;color:rgba(233,185,73,.18);
-filter:drop-shadow(0 0 35px rgba(0,201,183,.2))
-}
-.grid{display:grid;gap:15px}
-.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:var(--radius);padding:20px;min-width:0;transition:.25s
-}
-.card.hover:hover{transform:translateY(-4px);border-color:rgba(233,185,73,.4);box-shadow:var(--shadow)}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.card h3{font-size:13px;font-weight:800}
-.card p{font-size:11px;color:var(--muted);line-height:2}
-.stat-card{position:relative;overflow:hidden}
-.stat-card:after{
-content:"";position:absolute;width:90px;height:90px;border-radius:50%;
-background:rgba(0,201,183,.07);left:-35px;bottom:-45px;filter:blur(12px)
-}
-.stat-icon{
-width:40px;height:40px;display:grid;place-items:center;
-border-radius:12px;background:rgba(233,185,73,.1);color:var(--gold);margin-bottom:14px
-}
-.stat-value{font-size:27px;font-weight:900;direction:ltr;text-align:right}
-.stat-label{font-size:10px;color:var(--muted)}
-.section-title{font-size:20px;font-weight:900;margin:35px 0 15px}
-.module-card{cursor:pointer;min-height:155px}
-.module-icon{
-width:45px;height:45px;display:grid;place-items:center;
-background:rgba(0,201,183,.09);color:var(--teal);border-radius:14px;margin-bottom:14px
-}
-.module-card h3{margin-bottom:5px}
-.module-card .go{color:var(--gold);font-size:12px;margin-top:12px}
-.pill{display:inline-flex;padding:4px 10px;border-radius:30px;font-size:9px;background:rgba(0,201,183,.09);color:var(--teal);border:1px solid rgba(0,201,183,.2)}
-.chart-box{height:260px;position:relative}
-.chart-box canvas{width:100%;height:100%}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
-.field label{font-size:10px;color:var(--muted)}
-.field input,.field textarea,.field select{
-background:var(--panel2);border:1px solid var(--line);color:var(--text);
-border-radius:11px;padding:12px;outline:none;width:100%;font-size:12px
-}
-.field textarea{min-height:120px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal)}
-.range{width:100%;accent-color:var(--teal)}
-.result{
-padding:18px;border-radius:14px;background:var(--panel2);
-border:1px solid var(--line);margin:12px 0
-}
-.result strong{font-size:29px;color:var(--teal);direction:ltr;display:block}
-.progress{height:7px;background:var(--panel3);border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:20%}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:11px;min-width:450px}
-th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
-th{color:var(--gold);font-weight:700}
-td{color:var(--muted)}
-.notice{padding:13px;border-radius:12px;background:rgba(233,185,73,.07);border:1px solid rgba(233,185,73,.2);color:var(--muted);font-size:10px;line-height:2}
-.divider{height:1px;background:var(--line);margin:20px 0}
-.search-results{display:grid;gap:8px;margin-top:12px}
-.search-result{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);text-align:right;width:100%;font-size:11px}
-.search-result:hover{border-color:var(--gold)}
-.drawer-overlay{position:fixed;inset:0;background:#0009;z-index:180;opacity:0;visibility:hidden;transition:.25s}
-.drawer-overlay.open{opacity:1;visibility:visible}
-.drawer{
-position:fixed;z-index:190;top:0;left:0;width:min(390px,92vw);height:100dvh;
-background:var(--panel);border-right:1px solid var(--line);padding:22px;
-transform:translateX(-105%);transition:.3s;overflow:auto;box-shadow:var(--shadow)
-}
-.drawer.open{transform:translateX(0)}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drawer-grid button{padding:12px 9px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);font-size:10px;text-align:right}
-.drawer-grid button i{color:var(--teal);margin-left:7px}
-.float-button{
-position:fixed;z-index:160;left:22px;bottom:22px;width:59px;height:59px;
-border-radius:19px;border:1px solid var(--gold);background:linear-gradient(145deg,#203530,#0c1515);
-color:var(--gold);font-size:23px;box-shadow:0 8px 35px #0009;cursor:pointer
-}
-.modal{
-position:fixed;inset:0;z-index:300;background:#000b;display:none;
-align-items:flex-start;justify-content:center;padding:12vh 15px 20px
-}
-.modal.open{display:flex}
-.modal-box{width:min(650px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;max-height:75vh;overflow:auto}
-.toast{
-position:fixed;z-index:500;bottom:25px;right:50%;transform:translate(50%,20px);
-background:#172a27;color:#eaf5f4;border:1px solid rgba(0,201,183,.3);
-padding:12px 18px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.3s
-}
-.toast.show{opacity:1;transform:translate(50%,0)}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:10px}
-@media(max-width:1000px){
-.layout{grid-template-columns:205px minmax(0,1fr)}
-.grid-4{grid-template-columns:repeat(2,1fr)}
-.nav-links{gap:12px}
-}
-@media(max-width:760px){
-.container{width:calc(100% - 24px)}
-.layout{grid-template-columns:1fr;padding-top:14px}
-.sidebar{display:none}
-.nav{height:65px}
-.nav-links{display:none}
-.menu-toggle{display:grid}
-.hero{min-height:410px;padding:27px}
-.hero-atom{font-size:120px;left:3%;opacity:.6}
-.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-.content-header{align-items:flex-start}
-.grid-2{grid-template-columns:1fr}
-}
-@media(max-width:430px){
-.grid-3,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:14px}
-.hero h1{font-size:42px}
-.hero p{font-size:11px}
-.hero-atom{font-size:90px}
-.stat-value{font-size:22px}
-.float-button{left:13px;bottom:14px;width:53px;height:53px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.container{width:min(1240px,calc(100% - 38px));margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 10% 10%,#07547a22,transparent 35%),radial-gradient(ellipse at 90% 80%,#b77a2020,transparent 30%),#03070d}
+.top{height:78px;position:sticky;top:0;z-index:100;background:#03070de8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:170px}
+.brand-symbol{width:43px;height:43px;border:1px solid #dcae4d;border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:23px;background:linear-gradient(145deg,#e9b94f2b,#13cbe011);box-shadow:0 0 25px #e9b94f22}
+.brand-name{font:800 21px Arial,sans-serif;letter-spacing:2px;color:var(--gold2)}
+.brand-tag{display:block;color:#9eb2c2;font-size:9px;margin-top:-3px}
+.navlinks{display:flex;align-items:center;gap:clamp(12px,2vw,27px);font-size:12px;color:#c5d0dc}
+.navlinks a{transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--gold2)}
+.navtools{display:flex;align-items:center;gap:9px}
+.round{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:#0b1b29;color:#dce7ef}
+.login{border:1px solid #d9ad4b;border-radius:30px;padding:8px 17px;color:#ffe4a0;background:linear-gradient(120deg,#e9b94f22,#e9b94f08);font-size:11px}
+.menu{display:none}
+.hero{min-height:680px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#02060be8 0%,#02060b70 48%,#02060b22 100%),linear-gradient(0deg,#03070d 0%,transparent 40%),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 45%,transparent 10%,#03070d55 70%),linear-gradient(180deg,#03070d22,transparent 60%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;min-height:680px;display:flex;align-items:center}
+.hero-copy{max-width:610px;padding:60px 0}
+.pill{display:inline-flex;align-items:center;gap:9px;color:#8ceafa;border:1px solid #13cbe044;background:#071b2bbd;border-radius:30px;padding:7px 14px;font-size:11px;margin-bottom:20px}
+.pill i{font-size:8px;color:var(--cyan)}
+.hero h1{font-size:clamp(43px,6vw,76px);line-height:1.22;font-weight:900;margin-bottom:17px;text-shadow:0 5px 35px #000}
+.hero h1 span{display:block;color:var(--gold2);text-shadow:0 0 35px #e9b94f44}
+.hero-desc{max-width:570px;color:#d0dbe4;font-size:15px;line-height:2.2;margin-bottom:26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:30px;font-weight:700;font-size:12px;transition:.25s;border:1px solid transparent}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn-gold{background:linear-gradient(135deg,#ffe18b,#c88e24);color:#171006;box-shadow:0 9px 30px #dca52c38}
+.btn-glass{background:#071521b8;border-color:#a6c4d344;color:#eef8ff}
+.hero-mini{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;color:#d2dfeb;font-size:11px}
+.hero-mini i{color:var(--gold);margin-left:6px}
+.quick{position:relative;z-index:3;margin-top:-42px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick-card{background:linear-gradient(145deg,#0b2130f2,#06121df2);border:1px solid #4d849c55;border-radius:15px;padding:17px 18px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:.25s}
+.quick-card:hover{transform:translateY(-5px);border-color:#e9b94f88}
+.quick-card i{font-size:22px;color:var(--gold2)}
+.quick-card b{display:block;font-size:13px}.quick-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.section{padding:85px 0}
+.section-head{text-align:center;max-width:760px;margin:0 auto 37px}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:1px;font-weight:700}
+.section-head h2{font-size:clamp(25px,3vw,38px);margin:7px 0 10px}
+.section-head p{font-size:13px;color:var(--muted);line-height:2.1}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:stretch}
+.about-main,.about-aside{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0d2130e8,#07121de8);padding:28px;box-shadow:var(--shadow)}
+.about-main h3{color:var(--gold2);font-size:22px;margin-bottom:12px}
+.about-main p{font-size:13px;color:#c0cfda;line-height:2.25;margin-bottom:12px}
+.about-list{display:grid;gap:12px}
+.about-item{display:flex;gap:13px;align-items:flex-start;padding:12px;border:1px solid #b1d5e51b;border-radius:13px;background:#ffffff06}
+.about-item i{color:var(--cyan);font-size:18px;margin-top:4px;width:25px;text-align:center}
+.about-item b{font-size:12px;display:block}.about-item span{font-size:11px;color:var(--muted)}
+.dashboard{background:linear-gradient(180deg,#07111c,#040a11)}
+.dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.dash-panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#0c1d2b,#07121d);padding:20px;min-width:0}
+.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.panel-title b{font-size:14px}.live{font-size:10px;color:#46e7ae}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#46e7ae;margin-left:7px;box-shadow:0 0 10px #46e7ae}
+.stat-ring{width:120px;height:120px;border-radius:50%;border:10px solid #11cbd0;display:grid;place-items:center;font:bold 24px Arial;margin:15px auto;color:#dffcff;box-shadow:0 0 25px #13cbe033,inset 0 0 20px #13cbe022}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:13px}
+.stat strong{display:block;color:var(--gold2);font-size:20px}.stat span{font-size:10px;color:var(--muted)}
+.chart-wrap{height:235px;position:relative}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#0c2030,#07121d);transition:.25s}
+.feature:hover{transform:translateY(-5px);border-color:#13cbe077}
+.feature-art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#087eaa66,transparent 60%),linear-gradient(135deg,#061321,#0b2a3b)}
+.feature-art i{font-size:66px;color:#e7bd60;filter:drop-shadow(0 0 22px #13cbe088)}
+.feature:nth-child(2) .feature-art i{color:#13cbe0}.feature:nth-child(3) .feature-art i{color:#f2d18a}
+.feature-body{padding:18px}.feature-body h3{font-size:15px;margin-bottom:6px}.feature-body p{font-size:11px;color:var(--muted);line-height:2}.feature-body a{display:inline-block;color:var(--cyan);font-size:11px;margin-top:11px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.step{padding:20px;border:1px solid var(--line);border-radius:15px;background:#0b1b28}
+.step em{font:800 27px Arial;color:var(--gold);font-style:normal}.step b{display:block;font-size:13px;margin:8px 0 4px}.step p{font-size:11px;color:var(--muted)}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.app{padding:20px 14px;text-align:center;border:1px solid var(--line);border-radius:15px;background:#0a1a27}
+.app i{font-size:25px;color:var(--cyan);margin-bottom:10px}.app b{display:block;font-size:12px}.app span{font-size:10px;color:var(--muted)}
+.callout{padding:30px;border:1px solid #e9b94f55;border-radius:20px;background:radial-gradient(ellipse at 80% 50%,#0a8eaa33,transparent 55%),linear-gradient(120deg,#102232,#07121d);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.callout h2{font-size:23px;color:var(--gold2)}.callout p{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:#02060a;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:25px;margin-bottom:30px}
+footer h4{font-size:13px;color:var(--gold2);margin-bottom:12px}footer p,footer a{font-size:11px;color:var(--muted);line-height:2.2}footer ul{list-style:none}footer a:hover{color:var(--cyan)}
+.copy{border-top:1px solid var(--line);padding-top:15px;text-align:center;color:#8395a3;font-size:10px}
+.draggable-badge{position:fixed;z-index:120;left:18px;top:42%;width:112px;padding:11px 9px 9px;border-radius:20px;border:1px solid #e9b94f99;background:linear-gradient(145deg,#071a29f5,#030911f5);box-shadow:0 0 25px #e9b94f33,0 12px 40px #000b;text-align:center;touch-action:none;user-select:none;cursor:grab}
+.draggable-badge:active{cursor:grabbing}
+.badge-icon{width:66px;height:66px;border-radius:17px;margin:0 auto 6px;display:grid;place-items:center;border:1px solid #e9b94f;background:radial-gradient(circle,#17394a,#07121d);color:var(--gold2);font-size:34px;box-shadow:0 0 20px #e9b94f44}
+.draggable-badge b{font:700 12px Arial;letter-spacing:1px;color:#fff}.drag-hint{font-size:8px;color:#aab8c5;margin-top:4px}
+.toast{position:fixed;bottom:20px;right:20px;z-index:200;background:#102b38;border:1px solid #13cbe088;border-radius:12px;padding:11px 16px;color:#e9faff;font-size:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#000b;z-index:300;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{width:min(430px,100%);background:#0b1c29;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.modal-box h3{color:var(--gold2);margin-bottom:8px}.modal-box p{font-size:12px;color:var(--muted);margin-bottom:15px}.modal-box input{width:100%;background:#06111b;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin-bottom:12px;outline:none}.modal-close{float:left;background:none;border:0;color:#cbd6df;font-size:20px}
+@media(max-width:980px){.navlinks{gap:12px;font-size:10px}.login{display:none}.draggable-badge{width:85px;left:8px}.badge-icon{width:52px;height:52px;font-size:27px}.quick-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.top{height:68px}.container{width:calc(100% - 28px)}.menu{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#0b1b29;color:white;border-radius:10px}.navlinks{display:none;position:absolute;top:67px;right:12px;left:12px;background:#071521;border:1px solid var(--line);padding:15px;border-radius:14px;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:8px}.navtools .round{display:none}.brand{min-width:0}.hero,.hero-inner{min-height:630px}.hero{background-position:58% center}.hero:before{content:"";position:absolute;inset:0;background:#02070bc9}.hero-copy{padding:70px 0 110px}.hero h1{font-size:43px}.hero-desc{font-size:12px}.hero-mini{gap:12px;font-size:9px}.quick{margin-top:-62px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick-card{padding:12px;gap:9px}.quick-card i{font-size:18px}.quick-card b{font-size:10px}.quick-card small{font-size:8px}.section{padding:60px 0}.about-grid,.dash-grid{grid-template-columns:1fr}.features-grid{grid-template-columns:1fr}.feature-art{height:130px}.steps{grid-template-columns:repeat(2,1fr)}.app-grid{grid-template-columns:repeat(2,1fr)}.callout{flex-direction:column;text-align:center}.callout h2{font-size:19px}.footer-grid{grid-template-columns:1fr 1fr;gap:20px}.draggable-badge{width:66px;padding:6px 4px;border-radius:14px;left:5px;top:auto;bottom:95px}.badge-icon{width:42px;height:42px;border-radius:11px;font-size:22px}.draggable-badge b{font-size:9px}.drag-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-<header class="topbar">
- <div class="container nav">
-  <div class="nav-right">
-   <button class="icon-btn menu-toggle" id="mobileMenu"><i class="fa-solid fa-bars"></i></button>
-   <a class="brand" href="#home">
-    <div class="brand-icon"><i class="fa-solid fa-atom"></i></div>
-    <div><div class="brand-name">FARANO</div><div class="brand-sub">BEYOND TODAY'S KNOWLEDGE</div></div>
-   </a>
-  </div>
-  <nav class="nav-links">
-   <button data-route="home">خانه</button>
-   <button data-route="laboratory">آزمایشگاه</button>
-   <button data-route="data">داده‌ها</button>
-   <button data-route="encyclopedia">دانشنامه</button>
-  </nav>
-  <div class="nav-left">
-   <button class="icon-btn" id="searchButton" aria-label="جست‌وجو"><i class="fa-solid fa-magnifying-glass"></i></button>
-   <button class="icon-btn" id="themeButton" aria-label="تغییر پوسته"><i class="fa-solid fa-moon"></i></button>
-   <button class="btn gold-btn" data-route="dashboard">داشبورد <i class="fa-solid fa-arrow-left"></i></button>
-  </div>
- </div>
-</header>
-
-<div class="container layout">
-<aside class="sidebar" id="sidebar">
- <div class="side-label">MAIN WORKSPACE</div>
- <div id="sideNavigation"></div>
- <div class="side-label">TOOLS & RESOURCES</div>
- <div id="sideTools"></div>
- <div class="divider"></div>
- <div class="notice">FARANO یک محیط آموزشی و پژوهشی است. اطلاعات نمایشی با داده‌های معتبر و مستند اشتباه گرفته نمی‌شوند.</div>
-</aside>
-
-<main class="main">
- <div class="content-header">
-  <div><div class="breadcrumb" id="breadcrumb">FARANO / HOME</div><div class="small muted" id="dateText"></div></div>
-  <div class="header-actions">
-   <button class="icon-btn" id="quickSearch"><i class="fa-solid fa-magnifying-glass"></i></button>
-   <button class="icon-btn" id="notificationButton"><i class="fa-regular fa-bell"></i></button>
-  </div>
- </div>
- <div id="app"></div>
+<header class="top"><div class="container nav">
+<a class="brand" href="#home"><span class="brand-symbol"><i class="fa-solid fa-atom"></i></span><span><span class="brand-name">FARANO</span><span class="brand-tag">فراتر از دانش امروز</span></span></a>
+<nav class="navlinks" id="navlinks"><a class="active" href="#home">خانه</a><a href="#about">درباره ما</a><a href="#platform">آزمایشگاه</a><a href="#data">داده‌ها</a><a href="#atlas">اطلس جهانی</a><a href="#contact">ارتباط با ما</a></nav>
+<div class="navtools"><button class="login" id="loginBtn"><i class="fa-regular fa-user"></i> ورود / ثبت‌نام</button><button class="round" id="themeBtn" aria-label="تغییر روشنایی"><i class="fa-regular fa-sun"></i></button><button class="round" id="searchBtn" aria-label="جستجو"><i class="fa-solid fa-magnifying-glass"></i></button><button class="menu" id="menuBtn" aria-label="منو"><i class="fa-solid fa-bars"></i></button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-inner"><div class="hero-copy">
+<div class="pill"><i class="fa-solid fa-circle"></i> پلتفرم تعاملی علوم هسته‌ای</div>
+<h1>فراتر از<span>دانش امروز</span></h1>
+<p class="hero-desc">با FARANO، جهان علم را فقط تماشا نکنید؛ آن را بشناسید، بررسی کنید و با مدل‌های تعاملی تجربه کنید. از ساختار اتم تا کاربردهای صلح‌آمیز انرژی هسته‌ای، یک مسیر علمی برای کشف و یادگیری پیش روی شماست.</p>
+<div class="actions"><a class="btn btn-gold" href="#platform">شروع کاوش علمی <i class="fa-solid fa-arrow-left"></i></a><a class="btn btn-glass" href="#about">کشف فرانو <i class="fa-regular fa-circle-play"></i></a></div>
+<div class="hero-mini"><span><i class="fa-solid fa-atom"></i> فیزیک هسته‌ای</span><span><i class="fa-solid fa-chart-line"></i> تحلیل داده</span><span><i class="fa-solid fa-flask"></i> آزمایشگاه مجازی</span></div>
+</div></div></section>
+<div class="container quick"><div class="quick-grid">
+<a class="quick-card" href="virtual-lab.html"><i class="fa-solid fa-flask"></i><span><b>آزمایشگاه مجازی</b><small>تجربه عملی علم</small></span></a>
+<a class="quick-card" href="#data"><i class="fa-solid fa-database"></i><span><b>مرکز داده‌ها</b><small>تحلیل و بررسی داده‌ها</small></span></a>
+<a class="quick-card" href="#atlas"><i class="fa-solid fa-earth-americas"></i><span><b>اطلس جهانی انرژی</b><small>شناخت وضعیت جهانی</small></span></a>
+<a class="quick-card" href="#insight"><i class="fa-solid fa-brain"></i><span><b>FARANO INSIGHT</b><small>تحلیل و فهم علمی</small></span></a>
+</div></div>
+<section class="section" id="about"><div class="container">
+<div class="section-head"><div class="eyebrow">ABOUT FARANO</div><h2>جهان علم، در دستان شما</h2><p>FARANO یک پلتفرم آموزشی و کاوش علمی در حوزه فیزیک هسته‌ای و فناوری انرژی است؛ محیطی که یادگیری، شبیه‌سازی، تحلیل داده و منابع علمی را در کنار هم قرار می‌دهد.</p></div>
+<div class="about-grid"><article class="about-main"><h3>فرانو؛ فراتر از یک وب‌سایت آموزشی</h3>
+<p>هدف فرانو ساده‌سازی مفاهیم پیچیده علمی بدون قربانی‌کردن دقت آن‌هاست. در این پلتفرم می‌توانید با ساختار اتم و ویژگی‌های هسته آشنا شوید، مفهوم پرتوزایی و نیمه‌عمر را در مدل‌های آموزشی بررسی کنید و مسیر تبدیل انرژی و کاربردهای فناوری هسته‌ای را بشناسید.</p>
+<p>فرانو تلاش می‌کند میان دانش نظری و تجربه تعاملی پیوند ایجاد کند: هر موضوع با توضیح روشن، تصویر یا نمودار مناسب، فعالیت آموزشی و در صورت امکان منبع معتبر همراه می‌شود. داده‌ها و مدل‌ها باید با واحد، تاریخ و توضیح محدودیت‌ها ارائه شوند تا مخاطب فقط عدد نبیند، بلکه معنای آن را بفهمد.</p>
+<p>تمرکز پروژه بر آموزش عمومی، پژوهش دانش‌آموزی، سواد داده و کاربردهای صلح‌آمیز علم در پزشکی، صنعت، کشاورزی و تولید انرژی است.</p>
+</article><div class="about-list">
+<div class="about-item"><i class="fa-solid fa-lightbulb"></i><div><b>یادگیری مفهومی</b><span>توضیح مرحله‌به‌مرحله از مبانی تا موضوعات پیشرفته‌تر.</span></div></div>
+<div class="about-item"><i class="fa-solid fa-cubes"></i><div><b>شبیه‌سازی آموزشی</b><span>مدل‌های دیداری برای مشاهده اثر تغییر پارامترها.</span></div></div>
+<div class="about-item"><i class="fa-solid fa-chart-pie"></i><div><b>تحلیل داده و نمودار</b><span>خواندن داده با توجه به واحد، منبع، تاریخ و عدم قطعیت.</span></div></div>
+<div class="about-item"><i class="fa-solid fa-shield-heart"></i><div><b>علم مسئولانه و ایمنی</b><span>شناخت اصول عمومی ایمنی و کاربردهای غیرنظامی فناوری.</span></div></div>
+</div></div></div></section>
+<section class="section dashboard" id="data"><div class="container">
+<div class="section-head"><div class="eyebrow">FARANO DASHBOARD</div><h2>مرکز فرماندهی علمی</h2><p>یک نمای نمونه از داشبورد فرانو؛ نمودارها و اعداد نمایشی این بخش داده زنده یا آمار رسمی نیستند.</p></div>
+<div class="dash-grid"><div class="dash-panel"><div class="panel-title"><b>نمودار آموزشی نیمه‌عمر</b><span class="live">مدل نمونه</span></div><div class="chart-wrap"><canvas id="decayChart"></canvas></div></div>
+<div class="dash-panel"><div class="panel-title"><b>نمای کلی پلتفرم</b><span class="live">دموی رابط کاربری</span></div><div class="stat-ring">85%</div><div class="stats"><div class="stat"><strong>۰۴</strong><span>حوزه اصلی یادگیری</span></div><div class="stat"><strong>۰۳</strong><span>مدل آموزشی نمونه</span></div><div class="stat"><strong>۲۴</strong><span>موضوع پیشنهادی</span></div><div class="stat"><strong>۰۱</strong><span>مسیر کاوش علمی</span></div></div></div></div>
+</div></section>
+<section class="section" id="platform"><div class="container"><div class="section-head"><div class="eyebrow">EXPLORE FARANO</div><h2>بخش‌های اصلی فرانو</h2><p>هر بخش یک درگاه برای پرسیدن، دیدن و تحلیل‌کردن است. برای ورود به بخش‌ها از کارت‌های زیر استفاده کنید.</p></div>
+<div class="features-grid">
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-atom"></i></div><div class="feature-body"><h3>فیزیک هسته‌ای</h3><p>از ذرات زیراتمی و ایزوتوپ‌ها تا مفاهیم پایه انرژی بستگی و واپاشی.</p><a href="atom.html">ورود به بخش <i class="fa-solid fa-arrow-left"></i></a></div></article>
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-earth-americas"></i></div><div class="feature-body"><h3>انرژی جهانی</h3><p>نگاهی آموزشی به ترکیب منابع انرژی و جایگاه انرژی هسته‌ای در جهان.</p><a href="#atlas">کاوش موضوع <i class="fa-solid fa-arrow-left"></i></a></div></article>
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-microscope"></i></div><div class="feature-body"><h3>تحقیق و تحلیل</h3><p>روش خواندن نمودار، ارزیابی منبع و ساختن پرسش علمی قابل بررسی.</p><a href="#insight">بیشتر بدانید <i class="fa-solid fa-arrow-left"></i></a></div></article>
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-flask"></i></div><div class="feature-body"><h3>آزمایشگاه مجازی</h3><p>مدل‌های آموزشی برای بررسی مفاهیمی مانند نیمه‌عمر و تغییرات آن.</p><a href="virtual-lab.html">ورود به آزمایشگاه <i class="fa-solid fa-arrow-left"></i></a></div></article>
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-shield-halved"></i></div><div class="feature-body"><h3>ایمنی پرتویی</h3><p>آشنایی با انواع پرتوها، اصول عمومی حفاظت و کاربردهای ایمن.</p><a href="radiation-safety.html">مطالعه ایمنی <i class="fa-solid fa-arrow-left"></i></a></div></article>
+<article class="feature"><div class="feature-art"><i class="fa-solid fa-book-open"></i></div><div class="feature-body"><h3>دانشنامه علمی</h3><p>واژه‌ها، تعریف‌ها، فرمول‌های آموزشی و منابع برای مطالعه بیشتر.</p><a href="#learning">مسیر یادگیری <i class="fa-solid fa-arrow-left"></i></a></div></article>
+</div></div></section>
+<section class="section" id="learning"><div class="container"><div class="section-head"><div class="eyebrow">LEARNING PATH</div><h2>از کجا شروع کنیم؟</h2><p>مسیر پیشنهادی فرانو از مفاهیم پایه آغاز می‌شود و به کاربرد و تحلیل می‌رسد.</p></div><div class="steps">
+<div class="step"><em>01</em><b>شناخت اتم</b><p>ذرات سازنده ماده، هسته، ایزوتوپ و مدل‌های اتمی.</p></div>
+<div class="step"><em>02</em><b>فهم پدیده‌ها</b><p>پرتوزایی، نیمه‌عمر و مفاهیم پایه انرژی هسته‌ای.</p></div>
+<div class="step"><em>03</em><b>آزمایش و مشاهده</b><p>کار با مدل‌های تعاملی و تفسیر خروجی‌ها.</p></div>
+<div class="step"><em>04</em><b>کاربرد و تحلیل</b><p>بررسی کاربردهای صلح‌آمیز و ارزیابی شواهد علمی.</p></div>
+</div></div></section>
+<section class="section" id="atlas"><div class="container"><div class="section-head"><div class="eyebrow">SCIENCE IN THE WORLD</div><h2>علم در زندگی واقعی</h2><p>فناوری هسته‌ای در حوزه‌های مختلف غیرنظامی نقش دارد؛ شناخت هر کاربرد نیازمند توجه به مزایا، محدودیت‌ها و اصول ایمنی است.</p></div><div class="app-grid">
+<div class="app"><i class="fa-solid fa-hospital"></i><b>پزشکی</b><span>تصویربرداری و درمان</span></div>
+<div class="app"><i class="fa-solid fa-bolt"></i><b>تولید برق</b><span>تولید انرژی الکتریکی</span></div>
+<div class="app"><i class="fa-solid fa-seedling"></i><b>کشاورزی</b><span>پژوهش و بهبود محصولات</span></div>
+<div class="app"><i class="fa-solid fa-industry"></i><b>صنعت</b><span>اندازه‌گیری و کنترل کیفیت</span></div>
+</div></div></section>
+<section class="section" id="insight"><div class="container"><div class="callout"><div><h2>پرسش کن؛ کاوش کن؛ عمیق‌تر بفهم.</h2><p>فرانو برای تبدیل کنجکاوی به یک مسیر یادگیری علمی ساخته می‌شود.</p></div><a class="btn btn-gold" href="virtual-lab.html">ورود به آزمایشگاه <i class="fa-solid fa-arrow-left"></i></a></div></div></section>
+<section class="section" id="contact"><div class="container"><div class="section-head"><div class="eyebrow">CONTACT & PROJECT</div><h2>درباره پروژه و راه‌های دسترسی</h2><p>FARANO یک پروژه آموزشی در حال توسعه است. بخش‌های نمایشی و داده‌های نمونه باید پیش از استفاده پژوهشی با منابع معتبر تکمیل و راستی‌آزمایی شوند.</p><a class="btn btn-glass" style="margin-top:16px" href="https://github.com/rhaswrany-cmyk/farano-science" target="_blank" rel="noopener">مشاهده مخزن پروژه <i class="fa-brands fa-github"></i></a></div></div></section>
 </main>
-</div>
+<footer><div class="container"><div class="footer-grid">
+<div><div class="brand"><span class="brand-symbol"><i class="fa-solid fa-atom"></i></span><span><span class="brand-name">FARANO</span><span class="brand-tag">فراتر از دانش امروز</span></span></div><p style="margin-top:13px">پلتفرم تعاملی برای یادگیری و کاوش علوم هسته‌ای و کاربردهای صلح‌آمیز آن.</p></div>
+<div><h4>کاوش علمی</h4><ul><li><a href="atom.html">فیزیک هسته‌ای</a></li><li><a href="virtual-lab.html">آزمایشگاه مجازی</a></li><li><a href="radiation-safety.html">ایمنی پرتویی</a></li></ul></div>
+<div><h4>دسترسی سریع</h4><ul><li><a href="#about">درباره فرانو</a></li><li><a href="#data">داشبورد علمی</a></li><li><a href="#atlas">کاربردها</a></li></ul></div>
+<div><h4>منابع پروژه</h4><ul><li><a href="https://github.com/rhaswrany-cmyk/farano-science" target="_blank">مخزن GitHub</a></li><li><a href="#contact">درباره پروژه</a></li></ul></div>
+</div><div class="copy">© ۱۴۰۵ FARANO — فراتر از دانش امروز | محتوای آموزشی با تمرکز بر علم مسئولانه و کاربردهای صلح‌آمیز</div></div></footer>
 
-<footer>
- <div class="container" style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap">
-  <span>© 2026 FARANO — BEYOND TODAY'S KNOWLEDGE</span>
-  <span>Scientific learning · Data · Discovery</span>
- </div>
-</footer>
-
-<button class="float-button" id="openDrawer" aria-label="FARANO quick dashboard"><i class="fa-solid fa-atom"></i></button>
-<div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="drawer" id="drawer">
- <div class="drawer-top">
-  <div class="brand"><div class="brand-icon"><i class="fa-solid fa-atom"></i></div><div><div class="brand-name">FARANO</div><div class="brand-sub">QUICK CONTROL</div></div></div>
-  <button class="icon-btn" id="closeDrawer"><i class="fa-solid fa-xmark"></i></button>
- </div>
- <div class="card">
-  <div class="card-head"><h3>مرکز دسترسی سریع</h3><span class="pill">LOCAL</span></div>
-  <p>از این پنل می‌توانی به تمام بخش‌های اصلی بروی.</p>
- </div>
- <div class="section-title">بخش‌های اصلی</div>
- <div class="drawer-grid" id="drawerLinks"></div>
- <div class="divider"></div>
- <button class="btn gold-btn" style="width:100%" data-route="dashboard">ورود به داشبورد کامل</button>
-</aside>
-
-<div class="modal" id="searchModal">
- <div class="modal-box">
-  <div class="card-head"><h3>جست‌وجوی FARANO</h3><button class="icon-btn" id="closeSearch"><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="field"><input id="searchInput" placeholder="نام بخش، ابزار یا موضوع علمی را وارد کن..."></div>
-  <div class="search-results" id="searchResults"></div>
- </div>
+<!-- نشان FARANO قابل جابه‌جایی با لمس یا ماوس -->
+<div class="draggable-badge" id="dragBadge" role="button" tabindex="0" aria-label="نشان قابل جابه‌جایی FARANO">
+ <div class="badge-icon"><i class="fa-solid fa-atom"></i></div><b>FARANO</b><div class="drag-hint">برای جابه‌جایی لمس و بکش</div>
 </div>
 <div class="toast" id="toast"></div>
-
+<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="closeModal" aria-label="بستن">×</button><h3 id="modalTitle">ورود به فرانو</h3><p id="modalText">این بخش در نسخه نمایشی است. برای فعال‌سازی ورود واقعی باید سامانه حساب کاربری و پایگاه داده متصل شود.</p><input id="modalInput" placeholder="عبارت مورد جستجو را بنویسید"><button class="btn btn-gold" id="modalAction">ادامه</button></div></div>
 <script>
-"use strict";
-
-/* ======================================================
-   FARANO APPLICATION CORE
-====================================================== */
-
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-const modules = [
- {id:"home",name:"صفحه اصلی",icon:"fa-house",group:"main",desc:"دروازه ورود به دنیای FARANO"},
- {id:"dashboard",name:"داشبورد علمی",icon:"fa-chart-pie",group:"main",desc:"مرکز کنترل و فعالیت‌ها"},
- {id:"laboratory",name:"آزمایشگاه مجازی",icon:"fa-atom",group:"main",desc:"مدل‌ها و شبیه‌سازی‌های آموزشی"},
- {id:"data",name:"مرکز داده‌ها",icon:"fa-chart-line",group:"main",desc:"نمودارها و آمار علمی"},
- {id:"atlas",name:"اطلس جهانی",icon:"fa-earth-americas",group:"main",desc:"نمای کلی داده‌های کشورها"},
- {id:"encyclopedia",name:"دانشنامه علمی",icon:"fa-book-open",group:"main",desc:"مفاهیم و مقاله‌های علمی"},
- {id:"insight",name:"FARANO INSIGHT",icon:"fa-brain",group:"main",desc:"تفسیر و تحلیل علمی"},
- {id:"missions",name:"مأموریت‌های علمی",icon:"fa-trophy",group:"main",desc:"آزمون‌ها و چالش‌های آموزشی"},
- {id:"comparison",name:"مرکز مقایسه",icon:"fa-scale-balanced",group:"main",desc:"مقایسه منابع و فناوری‌ها"},
- {id:"news",name:"اخبار علمی",icon:"fa-newspaper",group:"main",desc:"تازه‌های دنیای علم"},
- {id:"calculator",name:"ماشین‌حساب علمی",icon:"fa-calculator",group:"tools",desc:"محاسبات آموزشی"},
- {id:"notebook",name:"دفترچه پژوهش",icon:"fa-notebook",group:"tools",desc:"یادداشت‌های ذخیره‌شده"},
- {id:"library",name:"کتابخانه منابع",icon:"fa-book",group:"tools",desc:"منابع و مراجع"},
- {id:"profile",name:"پروفایل",icon:"fa-user",group:"tools",desc:"نمایش فعالیت محلی"},
- {id:"settings",name:"تنظیمات",icon:"fa-gear",group:"tools",desc:"شخصی‌سازی محیط"},
- {id:"help",name:"راهنما",icon:"fa-circle-question",group:"tools",desc:"راهنمای استفاده"}
-];
-
-const state = {
- route:"home",
- chart:null,
- notes:JSON.parse(localStorage.getItem("farano_notes")||"[]"),
- theme:localStorage.getItem("farano_theme")||"dark",
- xp:Number(localStorage.getItem("farano_xp")||0),
- completed:JSON.parse(localStorage.getItem("farano_completed")||"[]")
-};
-
-function save(key,value){
- localStorage.setItem(key,typeof value==="string"?value:JSON.stringify(value));
-}
-function toast(message){
- const t=$("#toast");t.textContent=message;t.classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.classList.remove("show"),2500);
-}
-function setTheme(theme){
- state.theme=theme;
- document.body.classList.toggle("light",theme==="light");
- save("farano_theme",theme);
- $("#themeButton").innerHTML=theme==="light"
- ?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
-}
-function navigate(id){
- const found=modules.find(x=>x.id===id);
- if(!found){toast("این بخش در نقشه راه تعریف نشده است.");return;}
- state.route=id;
- history.replaceState(null,"","#"+id);
- render();
- window.scrollTo({top:0,behavior:"smooth"});
- closeDrawer();
-}
-function renderNavigation(){
- const make=m=>`<button class="side-link ${state.route===m.id?"active":""}" data-route="${m.id}">
- <i class="fa-solid ${m.icon}"></i><span>${m.name}</span></button>`;
- $("#sideNavigation").innerHTML=modules.filter(m=>m.group==="main").map(make).join("");
- $("#sideTools").innerHTML=modules.filter(m=>m.group==="tools").map(make).join("");
- $("#drawerLinks").innerHTML=modules.map(m=>
- `<button data-route="${m.id}"><i class="fa-solid ${m.icon}"></i>${m.name}</button>`
- ).join("");
-}
-function pageHeader(title,desc,tag="FARANO SCIENTIFIC PLATFORM"){
- return `<div class="kicker">${tag}</div><h1 class="page-title">${title}</h1><p class="page-desc">${desc}</p>`;
-}
-function statCard(icon,value,label){
- return `<div class="card stat-card"><div class="stat-icon"><i class="fa-solid ${icon}"></i></div><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div>`;
-}
-function moduleCard(m){
- return `<div class="card hover module-card" data-route="${m.id}">
- <div class="module-icon"><i class="fa-solid ${m.icon}"></i></div>
- <h3>${m.name}</h3><p>${m.desc}</p><div class="go">ورود به بخش <i class="fa-solid fa-arrow-left"></i></div>
- </div>`;
-}
-function render(){
- renderNavigation();
- const page=$("#app");
- $("#breadcrumb").textContent="FARANO / "+state.route.toUpperCase();
- if(state.chart){state.chart.destroy();state.chart=null;}
- const views={
- home:homeView,dashboard:dashboardView,laboratory:laboratoryView,
- data:dataView,atlas:atlasView,encyclopedia:encyclopediaView,
- insight:insightView,missions:missionsView,comparison:comparisonView,
- news:newsView,calculator:calculatorView,notebook:notebookView,
- library:libraryView,profile:profileView,settings:settingsView,help:helpView
- };
- page.innerHTML=views[state.route]();
- afterRender();
-}
-function afterRender(){
- if(state.route==="home"||state.route==="dashboard") makeChart("mainChart");
- if(state.route==="data") makeChart("dataChart");
- if(state.route==="laboratory") updateDecay();
-}
-
-/* ======================================================
-   HOME
-====================================================== */
-
-function homeView(){
- return `
- <section class="hero">
-  <div class="hero-copy">
-   <div class="kicker">A NEW DIMENSION OF SCIENCE</div>
-   <h1>فراتر از <span>دانش امروز.</span></h1>
-   <p>به دنیای کاوش علمی خوش آمدید؛ فضایی برای مشاهده، تحلیل و درک عمیق‌تر مفاهیم علمی، فیزیک و انرژی.</p>
-   <div class="hero-actions">
-    <button class="btn gold-btn" data-route="dashboard">ورود به مرکز فرماندهی <i class="fa-solid fa-arrow-left"></i></button>
-    <button class="btn" data-route="laboratory">شروع آزمایشگاه <i class="fa-solid fa-atom"></i></button>
-   </div>
-  </div>
-  <i class="fa-solid fa-atom hero-atom"></i>
- </section>
- <div class="section-title">FARANO AT A GLANCE</div>
- <div class="grid grid-4">
-  ${statCard("fa-layer-group","16","بخش طراحی‌شده")}
-  ${statCard("fa-flask","03","ابزار تعاملی پایه")}
-  ${statCard("fa-book-open","01","کتابخانه محلی")}
-  ${statCard("fa-graduation-cap",state.xp,"امتیاز آموزشی")}
- </div>
- <div class="section-title">اکتشاف را آغاز کن</div>
- <div class="grid grid-3">${modules.filter(m=>m.id!=="home").map(moduleCard).join("")}</div>
- <div class="section-title">SCIENCE OBSERVATORY</div>
- <div class="grid grid-2">
-  <div class="card"><div class="card-head"><h3>مدل آموزشی نیمه‌عمر</h3><span class="pill">SIMULATION</span></div><div class="chart-box"><canvas id="mainChart"></canvas></div></div>
-  <div class="card"><div class="card-head"><h3>یک نکته علمی</h3><i class="fa-solid fa-lightbulb gold"></i></div>
-   <h2 class="gold" style="font-size:23px;margin:20px 0">نیمه‌عمر چیست؟</h2>
-   <p>مدت زمانی است که طی آن، مقدار یک نمونه پرتوزا به نصف مقدار اولیه خود می‌رسد. این مفهوم را می‌توان با یک مدل ریاضی بررسی کرد.</p>
-   <div class="divider"></div><button class="btn teal-btn" data-route="laboratory">مشاهده شبیه‌ساز <i class="fa-solid fa-arrow-left"></i></button>
-  </div>
- </div>
- <div class="section-title">THE FARANO PRINCIPLE</div>
- <div class="card"><h2 class="gold">فقط اطلاعات نبین؛ آن‌ها را درک کن.</h2><p style="margin-top:12px">FARANO برای تبدیل مفاهیم علمی به تجربه‌های قابل مشاهده و قابل بررسی طراحی می‌شود. داده‌ها باید منبع داشته باشند، مدل‌ها باید روش محاسبه مشخص داشته باشند و نتیجه‌ها باید قابل ارزیابی باشند.</p></div>`;
-}
-
-/* ======================================================
-   DASHBOARD
-====================================================== */
-
-function dashboardView(){
- return `
- ${pageHeader("مرکز فرماندهی علمی","نمای کلی از فعالیت‌ها، ابزارها و مسیر اکتشاف علمی شما.","SCIENTIFIC COMMAND CENTER")}
- <div class="grid grid-4" style="margin-top:25px">
- ${statCard("fa-star",state.xp,"امتیاز کسب‌شده")}
- ${statCard("fa-check-circle",state.completed.length,"مأموریت تکمیل‌شده")}
- ${statCard("fa-note-sticky",state.notes.length,"یادداشت ذخیره‌شده")}
- ${statCard("fa-layer-group","16","بخش‌های پلتفرم")}
- </div>
- <div class="section-title">نمای تحلیلی</div>
- <div class="grid grid-2">
-  <div class="card"><div class="card-head"><h3>مدل آموزشی</h3><span class="pill">SAMPLE</span></div><div class="chart-box"><canvas id="mainChart"></canvas></div></div>
-  <div class="card"><h3>مسیرهای پیشنهادی</h3><div class="divider"></div>
-   ${modules.slice(2,7).map(m=>`<button class="side-link" data-route="${m.id}"><i class="fa-solid ${m.icon}"></i>${m.name}<i class="fa-solid fa-arrow-left" style="margin-right:auto"></i></button>`).join("")}
-  </div>
- </div>
- <div class="section-title">آخرین یادداشت‌ها</div>
- <div class="card">${state.notes.length?state.notes.slice(-3).reverse().map(n=>`<p>• ${escapeHTML(n.title)}</p>`).join(""):"<p>هنوز یادداشتی ذخیره نکرده‌ای.</p>"}<button class="btn" style="margin-top:15px" data-route="notebook">رفتن به دفترچه پژوهش</button></div>`;
-}
-
-/* ======================================================
-   LABORATORY
-====================================================== */
-
-function laboratoryView(){
- return `
- ${pageHeader("آزمایشگاه مجازی","محیطی برای مشاهده مدل‌های علمی و تغییر پارامترهای شبیه‌سازی آموزشی.","VIRTUAL SCIENCE LAB")}
- <div class="grid grid-2" style="margin-top:25px">
-  <div class="card">
-   <div class="card-head"><h3>شبیه‌ساز نیمه‌عمر</h3><span class="pill">LIVE MODEL</span></div>
-   <div class="field"><label>نیمه‌عمر مدل: <b id="halfLabel">10</b></label><input class="range" id="halfRange" type="range" min="2" max="30" value="10"></div>
-   <div class="field"><label>زمان سپری‌شده: <b id="timeLabel">20</b></label><input class="range" id="timeRange" type="range" min="0" max="100" value="20"></div>
-   <div class="result"><strong id="decayResult">25.00%</strong><span class="small muted">مقدار باقی‌مانده از مقدار اولیه فرضی</span><div class="progress"><span id="decayProgress" style="width:25%"></span></div></div>
-   <p id="decayExplanation" class="small muted"></p>
-  </div>
-  <div class="card">
-   <div class="card-head"><h3>مفهوم مدل</h3><i class="fa-solid fa-circle-info teal"></i></div>
-   <p>این مدل، کاهش نمایی مقدار یک نمونه فرضی را نشان می‌دهد. مقدار باقی‌مانده با رابطه زیر محاسبه می‌شود:</p>
-   <div class="result" style="text-align:center"><strong style="font-size:20px">N(t) = N₀ × (1/2)<sup>t/T</sup></strong><span class="small muted">رابطه ریاضی نیمه‌عمر</span></div>
-   <div class="notice">این شبیه‌سازی آموزشی و ریاضی است؛ داده تجربی یا دستورالعمل عملیاتی نیست.</div>
-  </div>
- </div>
- <div class="section-title">آزمایش‌های آموزشی بعدی</div>
- <div class="grid grid-3">
-  ${["ساختار اتم","تبدیل انرژی","مفهوم شکافت هسته‌ای","مفهوم همجوشی","طیف الکترومغناطیسی","انرژی بستگی"].map((x,i)=>`<div class="card"><div class="module-icon"><i class="fa-solid fa-atom"></i></div><h3>${x}</h3><p>در نقشه توسعه آزمایشگاه قرار دارد.</p><span class="pill">PLANNED</span></div>`).join("")}
- </div>`;
-}
-function updateDecay(){
- const half=$("#halfRange"),time=$("#timeRange");
- if(!half||!time)return;
- const calculate=()=> {
-  const h=Number(half.value),t=Number(time.value);
-  const v=100*Math.pow(.5,t/h);
-  $("#halfLabel").textContent=h;
-  $("#timeLabel").textContent=t;
-  $("#decayResult").textContent=v.toFixed(2)+"%";
-  $("#decayProgress").style.width=v+"%";
-  $("#decayExplanation").textContent=`زمان سپری‌شده برابر ${ (t/h).toFixed(2)} نیمه‌عمر است.`;
- };
- half.addEventListener("input",calculate);time.addEventListener("input",calculate);calculate();
-}
-
-/* ======================================================
-   DATA CENTER
-====================================================== */
-
-function dataView(){
- return `
- ${pageHeader("مرکز داده‌های علمی","مشاهده و بررسی داده‌ها با تأکید بر شفافیت، روش و منبع.","DATA OBSERVATORY")}
- <div class="notice" style="margin-top:20px">نمودار زیر یک مجموعه داده فرضی برای نمایش عملکرد ابزار است و نباید به‌عنوان آمار واقعی انرژی جهان استفاده شود.</div>
- <div class="grid grid-2" style="margin-top:20px">
-  <div class="card"><div class="card-head"><h3>مدل کاهش نمایی</h3><span class="pill">ILLUSTRATIVE</span></div><div class="chart-box"><canvas id="dataChart"></canvas></div></div>
-  <div class="card"><h3>شاخص‌های این مدل</h3><div class="divider"></div>
-   ${statCard("fa-chart-line","100","مقدار اولیه فرضی")}
-   ${statCard("fa-clock","10","نیمه‌عمر فرضی")}
-   ${statCard("fa-percent","25%","باقی‌مانده پس از ۲۰ واحد زمان")}
-  </div>
- </div>
- <div class="section-title">استاندارد داده‌های FARANO</div>
- <div class="grid grid-3">
-  <div class="card"><h3>منبع مشخص</h3><p>هر مجموعه داده واقعی باید منبع معتبر و قابل بررسی داشته باشد.</p></div>
-  <div class="card"><h3>تاریخ انتشار</h3><p>زمان گردآوری و آخرین به‌روزرسانی داده ثبت می‌شود.</p></div>
-  <div class="card"><h3>روش محاسبه</h3><p>واحدها، فرضیات و روش محاسبات باید روشن باشند.</p></div>
- </div>`;
-}
-
-/* ======================================================
-   WORLD ATLAS
-====================================================== */
-
-function atlasView(){
- return `
- ${pageHeader("اطلس جهانی انرژی","ساختار اولیه اطلس برای نمایش اطلاعات کشورها و شاخص‌های انرژی.","GLOBAL ENERGY ATLAS")}
- <div class="card" style="margin-top:22px">
-  <div class="card-head"><h3>مرکز اطلاعات کشورها</h3><span class="pill">DATA STRUCTURE DEMO</span></div>
-  <div class="field"><label>جست‌وجوی کشور</label><input id="countrySearch" placeholder="نام کشور را بنویس..."></div>
-  <div class="table-wrap"><table><thead><tr><th>کشور</th><th>نوع شاخص</th><th>وضعیت داده</th></tr></thead><tbody id="countryRows">
-  <tr><td>فرانسه</td><td>سهم برق هسته‌ای</td><td>نیازمند اتصال منبع</td></tr>
-  <tr><td>ایالات متحده</td><td>تولید برق هسته‌ای</td><td>نیازمند اتصال منبع</td></tr>
-  <tr><td>ژاپن</td><td>ظرفیت هسته‌ای</td><td>نیازمند اتصال منبع</td></tr>
-  <tr><td>کره جنوبی</td><td>تولید برق هسته‌ای</td><td>نیازمند اتصال منبع</td></tr>
-  </tbody></table></div>
-  <p class="small muted" style="margin-top:15px">این فهرست نمونه ساختار رابط است، نه آمار یا رتبه‌بندی کشورها.</p>
- </div>`;
-}
-
-/* ======================================================
-   ENCYCLOPEDIA
-====================================================== */
-
-const articles=[
- ["ساختار اتم","اتم از هسته و الکترون‌ها تشکیل شده است. هسته شامل پروتون‌ها و نوترون‌هاست.","مبانی فیزیک"],
- ["نیمه‌عمر","نیمه‌عمر زمانی است که مقدار یک نمونه پرتوزا به نصف مقدار اولیه می‌رسد.","فیزیک هسته‌ای"],
- ["واپاشی پرتوزا","واپاشی پرتوزا فرایندی خودبه‌خودی است که در آن هسته ناپایدار تغییر می‌کند.","فیزیک هسته‌ای"],
- ["شکافت هسته‌ای","در شکافت، یک هسته سنگین به هسته‌های سبک‌تر تبدیل می‌شود و انرژی آزاد می‌کند.","انرژی"],
- ["همجوشی هسته‌ای","در همجوشی، هسته‌های سبک با یکدیگر ترکیب می‌شوند.","انرژی"],
- ["کاربردهای پزشکی","فناوری‌های هسته‌ای در تصویربرداری و برخی روش‌های درمانی کاربرد دارند.","کاربردها"]
-];
-function encyclopediaView(){
- return `
- ${pageHeader("دانشنامه علمی FARANO","مفاهیم بنیادین را با مسیرهای موضوعی و محتوای آموزشی کاوش کن.","KNOWLEDGE LIBRARY")}
- <div class="field" style="margin-top:22px"><label>جست‌وجو در مقاله‌ها</label><input id="articleSearch" placeholder="مثلاً نیمه‌عمر، اتم، انرژی..."></div>
- <div class="grid grid-3" id="articleGrid">${articles.map((a,i)=>articleCard(a,i)).join("")}</div>
- <div id="articleDetail" class="card hidden" style="margin-top:20px"></div>`;
-}
-function articleCard(a,i){
- return `<div class="card hover"><span class="pill">${a[2]}</span><h3 style="margin:15px 0">${a[0]}</h3><p>${a[1]}</p><button class="btn" style="margin-top:15px" data-article="${i}">مطالعه مطلب <i class="fa-solid fa-arrow-left"></i></button></div>`;
-}
-function showArticle(i){
- const a=articles[i];const box=$("#articleDetail");
- box.classList.remove("hidden");
- box.innerHTML=`<div class="card-head"><h2 class="gold">${a[0]}</h2><button class="icon-btn" id="closeArticle"><i class="fa-solid fa-xmark"></i></button></div><p>${a[1]}</p><div class="divider"></div><p class="small muted">این مطلب، معرفی مقدماتی آموزشی است. برای استفاده پژوهشی باید منابع تخصصی به آن افزوده شوند.</p>`;
- $("#closeArticle").onclick=()=>box.classList.add("hidden");
- box.scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-/* ======================================================
-   INSIGHT
-====================================================== */
-
-function insightView(){
- return `
- ${pageHeader("FARANO INSIGHT","ابزاری برای تحلیل مفاهیم، تفسیر داده‌ها و طرح پرسش‌های علمی.","SCIENTIFIC INTERPRETATION")}
- <div class="grid grid-2" style="margin-top:22px">
-  <div class="card">
-   <h3>تحلیل آموزشی یک موضوع</h3>
-   <div class="field" style="margin-top:15px"><label>موضوع مورد بررسی</label><select id="insightTopic"><option value="decay">نیمه‌عمر</option><option value="energy">انرژی</option><option value="atom">ساختار اتم</option></select></div>
-   <button class="btn gold-btn" id="analyzeButton">تحلیل موضوع <i class="fa-solid fa-wand-magic-sparkles"></i></button>
-  </div>
-  <div class="card"><h3>نتیجه تحلیل</h3><div id="insightResult" class="result"><p>یک موضوع انتخاب کن و دکمه تحلیل را بزن.</p></div></div>
- </div>
- <div class="notice" style="margin-top:15px">این ابزار از توضیحات آموزشی از پیش تعریف‌شده استفاده می‌کند و یک هوش مصنوعی متصل به اینترنت نیست.</div>`;
-}
-
-/* ======================================================
-   MISSIONS
-====================================================== */
-
-const questions=[
- {q:"نیمه‌عمر به چه معناست؟",a:["زمان نصف شدن مقدار نمونه","زمان دو برابر شدن جرم","زمان توقف کامل واپاشی"],correct:0,explain:"نیمه‌عمر مدت لازم برای رسیدن مقدار نمونه به نصف مقدار اولیه است."},
- {q:"هسته اتم از چه ذراتی تشکیل شده است؟",a:["الکترون و فوتون","پروتون و نوترون","مولکول و یون"],correct:1,explain:"پروتون‌ها و نوترون‌ها اجزای اصلی هسته اتم هستند."},
- {q:"کدام مورد یک کاربرد صلح‌آمیز فناوری هسته‌ای است؟",a:["تصویربرداری پزشکی","تولید آلودگی عمدی","تخریب محیط زیست"],correct:0,explain:"فناوری هسته‌ای در برخی روش‌های تصویربرداری و پزشکی کاربرد دارد."}
-];
-function missionsView(){
- return `
- ${pageHeader("مأموریت‌های علمی","دانش خود را با آزمون‌های کوتاه و چالش‌های مفهومی بسنج.","SCIENCE QUESTS")}
- <div class="grid grid-2" style="margin-top:22px">
-  <div class="card"><div class="card-head"><h3>آزمون دانش پایه</h3><span class="pill">3 QUESTIONS</span></div>
-   <div id="quizArea">${quizQuestion(0)}</div>
-  </div>
-  <div class="card"><h3>وضعیت پیشرفت</h3><div class="result"><strong>${state.xp} XP</strong><span class="small muted">امتیاز آموزشی محلی</span></div><p>پاسخ درست به پرسش‌ها امتیاز آموزشی به پروفایل محلی اضافه می‌کند.</p></div>
- </div>`;
-}
-function quizQuestion(i){
- if(i>=questions.length)return `<h3 class="gold">آزمون به پایان رسید!</h3><p>آفرین! این آزمون را کامل کردی.</p><button class="btn" onclick="restartQuiz()">شروع دوباره</button>`;
- const q=questions[i];
- return `<div class="small muted">پرسش ${i+1} از ${questions.length}</div><h3 style="margin:15px 0">${q.q}</h3>
- ${q.a.map((x,j)=>`<button class="search-result quiz-option" data-answer="${j}" data-question="${i}">${x}</button>`).join("")}
- <div id="quizFeedback"></div>`;
-}
-function restartQuiz(){$("#quizArea").innerHTML=quizQuestion(0);}
-
-/* ======================================================
-   COMPARISON
-====================================================== */
-
-function comparisonView(){
- return `
- ${pageHeader("مرکز مقایسه","چارچوب مقایسه منابع انرژی با شاخص‌های روشن و قابل بررسی.","COMPARISON STUDIO")}
- <div class="card" style="margin-top:22px">
-  <div class="grid grid-2">
-   <div class="field"><label>شاخص مقایسه</label><select id="compareMetric"><option>انتشار گازهای گلخانه‌ای در چرخه عمر</option><option>قابلیت برنامه‌ریزی تولید</option><option>نیاز به زمین</option><option>هزینه تولید برق</option></select></div>
-   <div class="field"><label>موضوع مقایسه</label><select id="compareType"><option>انرژی هسته‌ای و خورشیدی</option><option>انرژی هسته‌ای و بادی</option><option>انرژی هسته‌ای و برق‌آبی</option></select></div>
-  </div>
-  <div class="notice">این نسخه فقط انتخاب معیارها را مدیریت می‌کند. برای نمایش نتیجه عددی باید مجموعه داده معتبر و روش مقایسه تعریف شود.</div>
-  <button class="btn gold-btn" id="compareButton" style="margin-top:15px">ساخت گزارش مقایسه</button>
-  <div id="compareResult"></div>
- </div>`;
-}
-
-/* ======================================================
-   NEWS
-====================================================== */
-
-function newsView(){
- return `
- ${pageHeader("مرکز اخبار علمی","ساختار انتشار و مطالعه تازه‌های علم و فناوری.","SCIENCE NEWSROOM")}
- <div class="card" style="margin-top:22px"><div class="card-head"><h3>اخبار و گزارش‌ها</h3><span class="pill">EDITORIAL SPACE</span></div>
- <p>این بخش برای انتشار گزارش‌های علمی مستند طراحی شده است.</p><div class="divider"></div>
- <div class="notice">برای نمایش اخبار روز، در مرحله اتصال منابع باید خبرگزاری‌ها و پایگاه‌های علمی معتبر انتخاب شوند. در این نسخه خبر زنده نمایش داده نمی‌شود.</div></div>`;
-}
-
-/* ======================================================
-   SCIENTIFIC CALCULATOR
-====================================================== */
-
-function calculatorView(){
- return `
- ${pageHeader("ماشین‌حساب علمی","محاسبات ساده آموزشی را در یک محیط یکپارچه انجام بده.","SCIENTIFIC TOOLS")}
- <div class="grid grid-2" style="margin-top:22px">
-  <div class="card">
-   <h3>محاسبه نیمه‌عمر</h3>
-   <div class="field" style="margin-top:15px"><label>مقدار اولیه</label><input id="calcInitial" type="number" value="100" min="0"></div>
-   <div class="field"><label>زمان سپری‌شده</label><input id="calcTime" type="number" value="20" min="0"></div>
-   <div class="field"><label>نیمه‌عمر</label><input id="calcHalf" type="number" value="10" min="0.0001"></div>
-   <button class="btn gold-btn" id="calculateButton">محاسبه کن</button>
-  </div>
-  <div class="card"><h3>نتیجه محاسبه</h3><div class="result"><strong id="calcResult">25.00</strong><span class="small muted">مقدار باقی‌مانده</span></div><p id="calcFormula" class="small muted">فرمول محاسبه پس از ورود داده‌ها نمایش داده می‌شود.</p></div>
- </div>`;
-}
-
-/* ======================================================
-   NOTEBOOK
-====================================================== */
-
-function notebookView(){
- return `
- ${pageHeader("دفترچه پژوهش","یادداشت‌های علمی خود را در همین مرورگر ذخیره و مدیریت کن.","RESEARCH NOTEBOOK")}
- <div class="grid grid-2" style="margin-top:22px">
-  <div class="card">
-   <h3>یادداشت جدید</h3>
-   <div class="field" style="margin-top:15px"><label>عنوان</label><input id="noteTitle" placeholder="عنوان یادداشت"></div>
-   <div class="field"><label>متن یادداشت</label><textarea id="noteBody" placeholder="ایده، مشاهده یا پرسش پژوهشی خود را بنویس..."></textarea></div>
-   <button class="btn gold-btn" id="saveNote">ذخیره یادداشت <i class="fa-solid fa-floppy-disk"></i></button>
-  </div>
-  <div class="card"><h3>یادداشت‌های ذخیره‌شده</h3><div id="notesList" style="margin-top:15px">${renderNotes()}</div></div>
- </div>
- <div class="notice" style="margin-top:15px">یادداشت‌ها در حافظه محلی همین مرورگر ذخیره می‌شوند؛ با پاک کردن داده‌های مرورگر ممکن است از بین بروند و هنوز بین دستگاه‌ها همگام‌سازی نمی‌شوند.</div>`;
-}
-function renderNotes(){
- if(!state.notes.length)return '<p class="muted small">هنوز یادداشتی ثبت نشده است.</p>';
- return state.notes.map((n,i)=>`<div class="result"><div class="card-head"><b>${escapeHTML(n.title)}</b><button class="icon-btn danger" data-delete-note="${i}"><i class="fa-solid fa-trash"></i></button></div><p>${escapeHTML(n.body)}</p><span class="small muted">${escapeHTML(n.date)}</span></div>`).join("");
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-/* ======================================================
-   LIBRARY / PROFILE / SETTINGS / HELP
-====================================================== */
-
-function libraryView(){
- return `${pageHeader("کتابخانه منابع","فضایی برای ثبت و دسته‌بندی منابع آموزشی و پژوهشی.","RESEARCH LIBRARY")}
- <div class="grid grid-3" style="margin-top:22px">
- ${["مراجع علمی","کتاب‌های آموزشی","پایگاه‌های داده","مقالات پژوهشی","گزارش‌های سازمانی","واژه‌نامه‌ها"].map((x,i)=>`<div class="card"><div class="module-icon"><i class="fa-solid fa-book-open"></i></div><h3>${x}</h3><p>دسته‌بندی منابع برای تکمیل کتابخانه.</p><span class="pill">RESOURCE CATEGORY</span></div>`).join("")}
- </div>`;
-}
-function profileView(){
- return `${pageHeader("پروفایل پژوهشگر","نمای کلی از اطلاعات و پیشرفت محلی در FARANO.","RESEARCHER PROFILE")}
- <div class="grid grid-3" style="margin-top:22px">
- ${statCard("fa-star",state.xp,"امتیاز آموزشی")}
- ${statCard("fa-check",state.completed.length,"مأموریت‌های تکمیل‌شده")}
- ${statCard("fa-note-sticky",state.notes.length,"یادداشت‌های ثبت‌شده")}
- </div>
- <div class="card" style="margin-top:20px"><h3>حساب محلی</h3><p style="margin-top:10px">این نسخه هنوز سیستم ثبت‌نام و حساب کاربری آنلاین ندارد. اطلاعات پیشرفت فقط در مرورگر ذخیره می‌شوند.</p></div>`;
-}
-function settingsView(){
- return `${pageHeader("تنظیمات","ظاهر و تنظیمات اولیه محیط را مدیریت کن.","PREFERENCES")}
- <div class="card" style="margin-top:22px">
- <div class="card-head"><h3>ظاهر پلتفرم</h3></div>
- <button class="btn" id="toggleTheme">تغییر حالت روشن / تاریک <i class="fa-solid fa-circle-half-stroke"></i></button>
- <div class="divider"></div><h3>مدیریت داده‌های محلی</h3>
- <p style="margin:10px 0">پاک‌کردن یادداشت‌ها و پیشرفت ذخیره‌شده در این مرورگر.</p>
- <button class="btn danger" id="clearLocal">پاک‌کردن داده‌های محلی</button>
- </div>`;
-}
-function helpView(){
- return `${pageHeader("راهنمای FARANO","راهنمای استفاده از بخش‌ها و امکانات نسخه فعلی.","HELP CENTER")}
- <div class="grid grid-2" style="margin-top:22px">
- <div class="card"><h3>مسیرها</h3><p>از منوی کناری یا پنل شناور برای ورود به بخش‌های مختلف استفاده کن.</p></div>
- <div class="card"><h3>آزمایشگاه</h3><p>پارامترهای مدل را با نوارهای لغزنده تغییر بده و نتیجه محاسبه را مشاهده کن.</p></div>
- <div class="card"><h3>دفترچه</h3><p>یادداشت‌ها در حافظه محلی مرورگر ذخیره می‌شوند.</p></div>
- <div class="card"><h3>داده‌ها</h3><p>همیشه برچسب نمونه، منبع و روش محاسبه را بررسی کن.</p></div>
- </div>`;
-}
-
-/* ======================================================
-   CHART ENGINE
-====================================================== */
-
-function makeChart(id){
- const canvas=$("#"+id);if(!canvas||!window.Chart)return;
- const labels=Array.from({length:11},(_,i)=>i*2);
- const values=labels.map(t=>100*Math.pow(.5,t/10));
- state.chart=new Chart(canvas,{
- type:"line",
- data:{labels,datasets:[{
- label:"مقدار باقی‌مانده",data:values,
- borderColor:"#00c9b7",backgroundColor:"rgba(0,201,183,.12)",
- fill:true,tension:.38,pointRadius:2,borderWidth:2
- }]},
- options:{
- responsive:true,maintainAspectRatio:false,
- plugins:{legend:{display:false}},
- scales:{
- x:{title:{display:true,text:"زمان فرضی"},ticks:{color:"#91a5a1"},grid:{color:"rgba(150,180,170,.08)"}},
- y:{min:0,max:100,title:{display:true,text:"درصد باقی‌مانده"},ticks:{color:"#91a5a1"},grid:{color:"rgba(150,180,170,.08)"}}
- }
- }
- });
-}
-
-/* ======================================================
-   EVENT DELEGATION
-====================================================== */
-
-document.addEventListener("click",e=>{
- const route=e.target.closest("[data-route]");
- if(route){navigate(route.dataset.route);return;}
- const article=e.target.closest("[data-article]");
- if(article){showArticle(Number(article.dataset.article));return;}
- const del=e.target.closest("[data-delete-note]");
- if(del){
-  state.notes.splice(Number(del.dataset.deleteNote),1);
-  save("farano_notes",state.notes);render();toast("یادداشت حذف شد.");return;
- }
- const answer=e.target.closest("[data-answer]");
- if(answer){
-  const i=Number(answer.dataset.question),j=Number(answer.dataset.answer),q=questions[i];
-  const feedback=$("#quizFeedback");
-  if(j===q.correct){
-   state.xp+=10;save("farano_xp",state.xp);
-   feedback.innerHTML=`<div class="notice" style="margin-top:15px">پاسخ درست است! ${q.explain}<br>۱۰ امتیاز دریافت کردی.</div>`;
-  }else{
-   feedback.innerHTML=`<div class="notice" style="margin-top:15px">این پاسخ درست نیست. ${q.explain}</div>`;
-  }
-  $$(".quiz-option").forEach(b=>b.disabled=true);
-  const next=document.createElement("button");
-  next.className="btn gold-btn";next.style.marginTop="15px";
-  next.textContent=i===questions.length-1?"پایان آزمون":"پرسش بعدی";
-  next.onclick=()=>{$("#quizArea").innerHTML=quizQuestion(i+1);};
-  feedback.append(next);
- }
-});
-
-/* ======================================================
-   SEARCH ENGINE
-====================================================== */
-
-function openSearch(){
- $("#searchModal").classList.add("open");
- $("#searchInput").focus();
- search("");
-}
-function search(term){
- const results=modules.filter(m=>(m.name+" "+m.desc).toLowerCase().includes(term.toLowerCase()));
- $("#searchResults").innerHTML=results.length
- ?results.map(m=>`<button class="search-result" data-route="${m.id}"><i class="fa-solid ${m.icon} teal"></i> ${m.name}<span class="muted"> — ${m.desc}</span></button>`).join("")
- :'<p class="muted small">نتیجه‌ای پیدا نشد.</p>';
-}
-$("#searchButton").onclick=openSearch;
-$("#quickSearch").onclick=openSearch;
-$("#closeSearch").onclick=()=>$("#searchModal").classList.remove("open");
-$("#searchInput").addEventListener("input",e=>search(e.target.value));
-$("#searchModal").addEventListener("click",e=>{if(e.target.id==="searchModal")$("#searchModal").classList.remove("open")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#searchModal").classList.remove("open");closeDrawer();}});
-
-/* ======================================================
-   DRAWER
-====================================================== */
-
-function openDrawer(){$("#drawer").classList.add("open");$("#drawerOverlay").classList.add("open");}
-function closeDrawer(){$("#drawer").classList.remove("open");$("#drawerOverlay").classList.remove("open");}
-$("#openDrawer").onclick=openDrawer;
-$("#closeDrawer").onclick=closeDrawer;
-$("#drawerOverlay").onclick=closeDrawer;
-$("#mobileMenu").onclick=openDrawer;
-
-/* ======================================================
-   THEME & PAGE ACTIONS
-====================================================== */
-
-$("#themeButton").onclick=()=>setTheme(state.theme==="dark"?"light":"dark");
-$("#notificationButton").onclick=()=>toast("در نسخه فعلی اعلان جدیدی وجود ندارد.");
-
-document.addEventListener("click",e=>{
- if(e.target.closest("#toggleTheme"))setTheme(state.theme==="dark"?"light":"dark");
- if(e.target.closest("#clearLocal")){
-  if(confirm("آیا مطمئنی که می‌خواهی یادداشت‌ها و امتیازهای محلی پاک شوند؟")){
-   localStorage.removeItem("farano_notes");
-   localStorage.removeItem("farano_xp");
-   localStorage.removeItem("farano_completed");
-   state.notes=[];state.xp=0;state.completed=[];render();toast("داده‌های محلی پاک شدند.");
-  }
- }
- if(e.target.closest("#saveNote")){
-  const title=$("#noteTitle").value.trim(),body=$("#noteBody").value.trim();
-  if(!title||!body){toast("عنوان و متن یادداشت را وارد کن.");return;}
-  state.notes.push({title,body,date:new Date().toLocaleDateString("fa-IR")});
-  save("farano_notes",state.notes);render();toast("یادداشت ذخیره شد.");
- }
- if(e.target.closest("#calculateButton")){
-  const initial=Number($("#calcInitial").value),time=Number($("#calcTime").value),half=Number($("#calcHalf").value);
-  if(!Number.isFinite(initial)||!Number.isFinite(time)||!Number.isFinite(half)||initial<0||time<0||half<=0){
-   toast("مقادیر معتبر وارد کن.");return;
-  }
-  const value=initial*Math.pow(.5,time/half);
-  $("#calcResult").textContent=value.toFixed(4);
-  $("#calcFormula").textContent=`${initial} × (1/2)^(${time}/${half}) = ${value.toFixed(4)}`;
- }
- if(e.target.closest("#analyzeButton")){
-  const topic=$("#insightTopic").value;
-  const texts={
-   decay:"نیمه‌عمر یک ویژگی آماری و مشخصه‌ای از فرایند واپاشی است. برای تحلیل درست، باید نوع نمونه و فرض‌های مدل مشخص باشند.",
-   energy:"تحلیل انرژی باید نوع منبع، بازده، هزینه، پایداری، آثار زیست‌محیطی و مرزهای محاسبه را در نظر بگیرد.",
-   atom:"اتم از هسته و الکترون‌ها تشکیل شده است. ویژگی‌های هسته و آرایش الکترونی در رفتار اتم نقش دارند."
-  };
-  $("#insightResult").innerHTML=`<p>${texts[topic]}</p><div class="divider"></div><span class="pill">EXPLANATORY CONTENT</span>`;
- }
- if(e.target.closest("#compareButton")){
-  $("#compareResult").innerHTML=`<div class="result"><strong style="font-size:17px">چارچوب مقایسه آماده شد</strong><p>شاخص انتخاب‌شده: ${escapeHTML($("#compareMetric").value)}<br>موضوع: ${escapeHTML($("#compareType").value)}<br>برای نتیجه عددی، مجموعه داده مستند لازم است.</p></div>`;
- }
-});
-
-/* Article search */
-document.addEventListener("input",e=>{
- if(e.target.id==="articleSearch"){
-  const term=e.target.value.trim();
-  $("#articleGrid").innerHTML=articles.map((a,i)=>({a,i})).filter(x=>x.a.join(" ").includes(term)).map(x=>articleCard(x.a,x.i)).join("")||'<p class="muted">مقاله‌ای پیدا نشد.</p>';
- }
- if(e.target.id==="countrySearch"){
-  const term=e.target.value.trim();
-  $$("#countryRows tr").forEach(row=>row.style.display=row.textContent.includes(term)?"":"none");
- }
-});
-
-/* ======================================================
-   BOOT
-====================================================== */
-
-setTheme(state.theme);
-$("#dateText").textContent=new Date().toLocaleDateString("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-const initial=location.hash.replace("#","");
-state.route=modules.some(m=>m.id===initial)?initial:"home";
-render();
+const $=s=>document.querySelector(s),toast=$('#toast');
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+$('#menuBtn').addEventListener('click',()=>$('#navlinks').classList.toggle('open'));
+$('#navlinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
+$('#themeBtn').addEventListener('click',()=>notify('حالت فعلی طراحی: تیره و سینمایی'));
+$('#searchBtn').addEventListener('click',()=>{openModal('جستجو در فرانو','نام موضوع، مفهوم یا بخش موردنظر را وارد کنید.','جستجو');});
+$('#loginBtn').addEventListener('click',()=>openModal('ورود / ثبت‌نام','ورود واقعی پس از اتصال سامانه حساب کاربری فعال می‌شود.','متوجه شدم'));
+function openModal(title,desc,action){$('#modalTitle').textContent=title;$('#modalText').textContent=desc;$('#modalAction').textContent=action;$('#modalInput').style.display=title==='جستجو'?'block':'none';$('#modal').classList.add('show')}
+$('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('show'));
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
+$('#modalAction').addEventListener('click',()=>{const q=$('#modalInput').value.trim();$('#modal').classList.remove('show');if(q){const target=[...document.querySelectorAll('h2,h3')].find(x=>x.textContent.includes(q));if(target)target.scrollIntoView({behavior:'smooth',block:'center'});else notify('موضوعی با این عبارت در صفحه پیدا نشد.')}});
+/* جابه‌جایی نشان با Pointer Events؛ روی موبایل و دسکتاپ */
+const badge=$('#dragBadge');let dragging=false,moved=false,dx=0,dy=0,startX=0,startY=0;
+try{const p=JSON.parse(localStorage.getItem('faranoBadgePosition')||'null');if(p){badge.style.left=p.left;badge.style.top=p.top;badge.style.right='auto';badge.style.bottom='auto'}}catch(e){}
+badge.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;dragging=true;moved=false;startX=e.clientX;startY=e.clientY;const r=badge.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;badge.setPointerCapture(e.pointerId)});
+badge.addEventListener('pointermove',e=>{if(!dragging)return;const x=e.clientX-startX,y=e.clientY-startY;if(Math.abs(x)+Math.abs(y)>5)moved=true;if(!moved)return;const maxX=innerWidth-badge.offsetWidth,maxY=innerHeight-badge.offsetHeight;const left=Math.max(0,Math.min(maxX,e.clientX-dx)),top=Math.max(0,Math.min(maxY,e.clientY-dy));badge.style.left=left+'px';badge.style.top=top+'px';badge.style.right='auto';badge.style.bottom='auto'});
+function endDrag(){if(!dragging)return;dragging=false;if(moved){try{localStorage.setItem('faranoBadgePosition',JSON.stringify({left:badge.style.left,top:badge.style.top}))}catch(e){}notify('جای نشان FARANO ذخیره شد.')}else{notify('برای جابه‌جایی، نشان را لمس کن و بکش.')}}badge.addEventListener('pointerup',endDrag);badge.addEventListener('pointercancel',endDrag);
+badge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();notify('نشان FARANO را با لمس و کشیدن جابه‌جا کن.')}});
+if(window.Chart){new Chart($('#decayChart'),{type:'line',data:{labels:['۰','۱۰','۲۰','۳۰','۴۰','۵۰'],datasets:[{label:'مقدار باقی‌مانده (مدل آموزشی)',data:[100,71,50,35,25,18],borderColor:'#13cbe0',backgroundColor:'rgba(19,203,224,.12)',fill:true,tension:.35,pointBackgroundColor:'#ffd978',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#b8c8d6',font:{family:'Vazirmatn',size:10}}}},scales:{x:{ticks:{color:'#a6b6c6'},grid:{color:'rgba(255,255,255,.07)'}},y:{beginAtZero:true,ticks:{color:'#a6b6c6'},grid:{color:'rgba(255,255,255,.07)'}}}}})}
 </script>
 </body>
 </html>
