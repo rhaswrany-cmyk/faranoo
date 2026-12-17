@@ -3,203 +3,1160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03070d">
-<meta name="description" content="FARANO؛ پلتفرم تعاملی آموزش علوم هسته‌ای، انرژی صلح‌آمیز، آزمایشگاه مجازی و کاوش داده‌های علمی.">
-<title>FARANO | فراتر از دانش امروز</title>
+<meta name="theme-color" content="#050a0e">
+<title>FARANO | پلتفرم تعاملی علوم هسته‌ای</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
-:root{--bg:#03070d;--bg2:#07121d;--panel:rgba(7,19,30,.88);--panel2:#0b1c2a;--gold:#e9b94f;--gold2:#ffd978;--cyan:#13cbe0;--blue:#087db4;--text:#f4f7fb;--muted:#a6b6c6;--line:rgba(137,190,218,.22);--shadow:0 20px 70px #0009}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;overflow-x:hidden}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-.container{width:min(1240px,calc(100% - 38px));margin:auto}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 10% 10%,#07547a22,transparent 35%),radial-gradient(ellipse at 90% 80%,#b77a2020,transparent 30%),#03070d}
-.top{height:78px;position:sticky;top:0;z-index:100;background:#03070de8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;min-width:170px}
-.brand-symbol{width:43px;height:43px;border:1px solid #dcae4d;border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:23px;background:linear-gradient(145deg,#e9b94f2b,#13cbe011);box-shadow:0 0 25px #e9b94f22}
-.brand-name{font:800 21px Arial,sans-serif;letter-spacing:2px;color:var(--gold2)}
-.brand-tag{display:block;color:#9eb2c2;font-size:9px;margin-top:-3px}
-.navlinks{display:flex;align-items:center;gap:clamp(12px,2vw,27px);font-size:12px;color:#c5d0dc}
-.navlinks a{transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--gold2)}
-.navtools{display:flex;align-items:center;gap:9px}
-.round{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:#0b1b29;color:#dce7ef}
-.login{border:1px solid #d9ad4b;border-radius:30px;padding:8px 17px;color:#ffe4a0;background:linear-gradient(120deg,#e9b94f22,#e9b94f08);font-size:11px}
-.menu{display:none}
-.hero{min-height:680px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#02060be8 0%,#02060b70 48%,#02060b22 100%),linear-gradient(0deg,#03070d 0%,transparent 40%),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90') center/cover}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 45%,transparent 10%,#03070d55 70%),linear-gradient(180deg,#03070d22,transparent 60%);pointer-events:none}
-.hero-inner{position:relative;z-index:2;min-height:680px;display:flex;align-items:center}
-.hero-copy{max-width:610px;padding:60px 0}
-.pill{display:inline-flex;align-items:center;gap:9px;color:#8ceafa;border:1px solid #13cbe044;background:#071b2bbd;border-radius:30px;padding:7px 14px;font-size:11px;margin-bottom:20px}
-.pill i{font-size:8px;color:var(--cyan)}
-.hero h1{font-size:clamp(43px,6vw,76px);line-height:1.22;font-weight:900;margin-bottom:17px;text-shadow:0 5px 35px #000}
-.hero h1 span{display:block;color:var(--gold2);text-shadow:0 0 35px #e9b94f44}
-.hero-desc{max-width:570px;color:#d0dbe4;font-size:15px;line-height:2.2;margin-bottom:26px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:30px;font-weight:700;font-size:12px;transition:.25s;border:1px solid transparent}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.btn-gold{background:linear-gradient(135deg,#ffe18b,#c88e24);color:#171006;box-shadow:0 9px 30px #dca52c38}
-.btn-glass{background:#071521b8;border-color:#a6c4d344;color:#eef8ff}
-.hero-mini{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;color:#d2dfeb;font-size:11px}
-.hero-mini i{color:var(--gold);margin-left:6px}
-.quick{position:relative;z-index:3;margin-top:-42px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.quick-card{background:linear-gradient(145deg,#0b2130f2,#06121df2);border:1px solid #4d849c55;border-radius:15px;padding:17px 18px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:.25s}
-.quick-card:hover{transform:translateY(-5px);border-color:#e9b94f88}
-.quick-card i{font-size:22px;color:var(--gold2)}
-.quick-card b{display:block;font-size:13px}.quick-card small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.section{padding:85px 0}
-.section-head{text-align:center;max-width:760px;margin:0 auto 37px}
-.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:1px;font-weight:700}
-.section-head h2{font-size:clamp(25px,3vw,38px);margin:7px 0 10px}
-.section-head p{font-size:13px;color:var(--muted);line-height:2.1}
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:stretch}
-.about-main,.about-aside{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0d2130e8,#07121de8);padding:28px;box-shadow:var(--shadow)}
-.about-main h3{color:var(--gold2);font-size:22px;margin-bottom:12px}
-.about-main p{font-size:13px;color:#c0cfda;line-height:2.25;margin-bottom:12px}
-.about-list{display:grid;gap:12px}
-.about-item{display:flex;gap:13px;align-items:flex-start;padding:12px;border:1px solid #b1d5e51b;border-radius:13px;background:#ffffff06}
-.about-item i{color:var(--cyan);font-size:18px;margin-top:4px;width:25px;text-align:center}
-.about-item b{font-size:12px;display:block}.about-item span{font-size:11px;color:var(--muted)}
-.dashboard{background:linear-gradient(180deg,#07111c,#040a11)}
-.dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
-.dash-panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#0c1d2b,#07121d);padding:20px;min-width:0}
-.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.panel-title b{font-size:14px}.live{font-size:10px;color:#46e7ae}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#46e7ae;margin-left:7px;box-shadow:0 0 10px #46e7ae}
-.stat-ring{width:120px;height:120px;border-radius:50%;border:10px solid #11cbd0;display:grid;place-items:center;font:bold 24px Arial;margin:15px auto;color:#dffcff;box-shadow:0 0 25px #13cbe033,inset 0 0 20px #13cbe022}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:13px}
-.stat strong{display:block;color:var(--gold2);font-size:20px}.stat span{font-size:10px;color:var(--muted)}
-.chart-wrap{height:235px;position:relative}
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feature{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#0c2030,#07121d);transition:.25s}
-.feature:hover{transform:translateY(-5px);border-color:#13cbe077}
-.feature-art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#087eaa66,transparent 60%),linear-gradient(135deg,#061321,#0b2a3b)}
-.feature-art i{font-size:66px;color:#e7bd60;filter:drop-shadow(0 0 22px #13cbe088)}
-.feature:nth-child(2) .feature-art i{color:#13cbe0}.feature:nth-child(3) .feature-art i{color:#f2d18a}
-.feature-body{padding:18px}.feature-body h3{font-size:15px;margin-bottom:6px}.feature-body p{font-size:11px;color:var(--muted);line-height:2}.feature-body a{display:inline-block;color:var(--cyan);font-size:11px;margin-top:11px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.step{padding:20px;border:1px solid var(--line);border-radius:15px;background:#0b1b28}
-.step em{font:800 27px Arial;color:var(--gold);font-style:normal}.step b{display:block;font-size:13px;margin:8px 0 4px}.step p{font-size:11px;color:var(--muted)}
-.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.app{padding:20px 14px;text-align:center;border:1px solid var(--line);border-radius:15px;background:#0a1a27}
-.app i{font-size:25px;color:var(--cyan);margin-bottom:10px}.app b{display:block;font-size:12px}.app span{font-size:10px;color:var(--muted)}
-.callout{padding:30px;border:1px solid #e9b94f55;border-radius:20px;background:radial-gradient(ellipse at 80% 50%,#0a8eaa33,transparent 55%),linear-gradient(120deg,#102232,#07121d);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.callout h2{font-size:23px;color:var(--gold2)}.callout p{font-size:12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);background:#02060a;padding:45px 0 20px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:25px;margin-bottom:30px}
-footer h4{font-size:13px;color:var(--gold2);margin-bottom:12px}footer p,footer a{font-size:11px;color:var(--muted);line-height:2.2}footer ul{list-style:none}footer a:hover{color:var(--cyan)}
-.copy{border-top:1px solid var(--line);padding-top:15px;text-align:center;color:#8395a3;font-size:10px}
-.draggable-badge{position:fixed;z-index:120;left:18px;top:42%;width:112px;padding:11px 9px 9px;border-radius:20px;border:1px solid #e9b94f99;background:linear-gradient(145deg,#071a29f5,#030911f5);box-shadow:0 0 25px #e9b94f33,0 12px 40px #000b;text-align:center;touch-action:none;user-select:none;cursor:grab}
-.draggable-badge:active{cursor:grabbing}
-.badge-icon{width:66px;height:66px;border-radius:17px;margin:0 auto 6px;display:grid;place-items:center;border:1px solid #e9b94f;background:radial-gradient(circle,#17394a,#07121d);color:var(--gold2);font-size:34px;box-shadow:0 0 20px #e9b94f44}
-.draggable-badge b{font:700 12px Arial;letter-spacing:1px;color:#fff}.drag-hint{font-size:8px;color:#aab8c5;margin-top:4px}
-.toast{position:fixed;bottom:20px;right:20px;z-index:200;background:#102b38;border:1px solid #13cbe088;border-radius:12px;padding:11px 16px;color:#e9faff;font-size:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
-.modal{position:fixed;inset:0;background:#000b;z-index:300;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{width:min(430px,100%);background:#0b1c29;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.modal-box h3{color:var(--gold2);margin-bottom:8px}.modal-box p{font-size:12px;color:var(--muted);margin-bottom:15px}.modal-box input{width:100%;background:#06111b;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin-bottom:12px;outline:none}.modal-close{float:left;background:none;border:0;color:#cbd6df;font-size:20px}
-@media(max-width:980px){.navlinks{gap:12px;font-size:10px}.login{display:none}.draggable-badge{width:85px;left:8px}.badge-icon{width:52px;height:52px;font-size:27px}.quick-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.top{height:68px}.container{width:calc(100% - 28px)}.menu{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#0b1b29;color:white;border-radius:10px}.navlinks{display:none;position:absolute;top:67px;right:12px;left:12px;background:#071521;border:1px solid var(--line);padding:15px;border-radius:14px;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:8px}.navtools .round{display:none}.brand{min-width:0}.hero,.hero-inner{min-height:630px}.hero{background-position:58% center}.hero:before{content:"";position:absolute;inset:0;background:#02070bc9}.hero-copy{padding:70px 0 110px}.hero h1{font-size:43px}.hero-desc{font-size:12px}.hero-mini{gap:12px;font-size:9px}.quick{margin-top:-62px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick-card{padding:12px;gap:9px}.quick-card i{font-size:18px}.quick-card b{font-size:10px}.quick-card small{font-size:8px}.section{padding:60px 0}.about-grid,.dash-grid{grid-template-columns:1fr}.features-grid{grid-template-columns:1fr}.feature-art{height:130px}.steps{grid-template-columns:repeat(2,1fr)}.app-grid{grid-template-columns:repeat(2,1fr)}.callout{flex-direction:column;text-align:center}.callout h2{font-size:19px}.footer-grid{grid-template-columns:1fr 1fr;gap:20px}.draggable-badge{width:66px;padding:6px 4px;border-radius:14px;left:5px;top:auto;bottom:95px}.badge-icon{width:42px;height:42px;border-radius:11px;font-size:22px}.draggable-badge b{font-size:9px}.drag-hint{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* ============================================================
+   RESET & VARIABLES
+============================================================ */
+:root {
+  --bg-deep: #04090d;
+  --bg-panel: rgba(10, 20, 26, 0.78);
+  --bg-card: rgba(14, 28, 36, 0.72);
+  --bg-card-hover: rgba(20, 40, 52, 0.85);
+  --gold: #eab94c;
+  --gold-bright: #ffd36e;
+  --gold-glow: rgba(234, 185, 76, 0.35);
+  --cyan: #00d2c8;
+  --cyan-bright: #4ef2ea;
+  --cyan-glow: rgba(0, 210, 200, 0.35);
+  --text-main: #eef7f6;
+  --text-muted: #93b0b0;
+  --text-dim: #5f7a7a;
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(234, 185, 76, 0.35);
+  --border-cyan: rgba(0, 210, 200, 0.35);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Vazirmatn', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+/* ============================================================
+   BACKGROUND AMBIENT FX
+============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(0, 210, 200, 0.12), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(234, 185, 76, 0.10), transparent 35%),
+    radial-gradient(circle at 50% 85%, rgba(0, 120, 160, 0.15), transparent 45%),
+    linear-gradient(135deg, #03070a 0%, #071219 50%, #04090d 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 210, 200, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 200, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ============================================================
+   MAIN SHELL (Wrapper شبیه قاب تصویر)
+============================================================ */
+.app-shell {
+  width: min(1680px, 100%);
+  min-height: calc(100vh - 36px);
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   LEFT FLOATING BADGE (آیکون FARANO سمت چپ)
+============================================================ */
+.side-badge {
+  position: fixed;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 92px;
+  padding: 14px 8px;
+  background: rgba(8, 18, 24, 0.85);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 50;
+  box-shadow:
+    0 0 25px rgba(234, 185, 76, 0.18),
+    inset 0 0 15px rgba(234, 185, 76, 0.08);
+  animation: floatBadge 5s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(-50%) translateY(0); }
+  50% { transform: translateY(-50%) translateY(-8px); }
+}
+
+.side-badge-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(234, 185, 76, 0.25), rgba(8, 18, 24, 0.9));
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-bright);
+  font-size: 30px;
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.side-badge span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   MAIN LEFT COLUMN
+============================================================ */
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ============================================================
+   TOP NAVBAR (شیشه‌ای با لوگو و منو)
+============================================================ */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  background: rgba(9, 19, 25, 0.72);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-bright);
+  font-size: 20px;
+  box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.nav-brand-name {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #b9d0d0;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold-bright);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-login {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(234, 185, 76, 0.2), rgba(234, 185, 76, 0.08));
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 18px rgba(234, 185, 76, 0.15);
+}
+
+.btn-login:hover {
+  background: var(--gold);
+  color: #050a0e;
+  box-shadow: 0 0 25px var(--gold-glow);
+}
+
+.theme-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255,255,255,0.04);
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ============================================================
+   HERO SECTION (تصویر پس‌زمینه + متن + دکمه‌ها)
+============================================================ */
+.hero-card {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  background:
+    linear-gradient(90deg, rgba(4, 9, 13, 0.92) 0%, rgba(4, 9, 13, 0.45) 48%, rgba(4, 9, 13, 0.15) 100%),
+    url('assets/images/hero.jpg') center/cover no-repeat;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 44px 26px;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(0, 210, 200, 0.08), transparent 45%),
+    linear-gradient(0deg, rgba(4, 9, 13, 0.95) 0%, transparent 35%);
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+}
+
+.hero-eyebrow {
+  color: var(--cyan-bright);
+  font-size: 12px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: clamp(38px, 4.8vw, 64px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 14px;
+  color: #fff;
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title span {
+  color: var(--gold-bright);
+  text-shadow: 0 0 35px rgba(234, 185, 76, 0.45);
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: #c4d6d5;
+  line-height: 1.9;
+  margin-bottom: 26px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-gold {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eab94c, #ffd978);
+  color: #070c0f;
+  font-size: 13px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 25px rgba(234, 185, 76, 0.35);
+  transition: 0.3s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(234, 185, 76, 0.55);
+}
+
+.btn-outline {
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(10, 25, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  border-color: var(--cyan);
+  color: var(--cyan-bright);
+  box-shadow: 0 0 18px var(--cyan-glow);
+}
+
+/* کارت‌های شیشه‌ای ۴گانه پایین Hero */
+.hero-features-row {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.mini-glass-card {
+  background: rgba(8, 18, 24, 0.72);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  backdrop-filter: blur(14px);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.mini-glass-card:hover {
+  border-color: var(--border-cyan);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 210, 200, 0.12);
+}
+
+.mini-glass-card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.mini-glass-card p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   SECOND ROW (سه کارت تصویری پایین)
+============================================================ */
+.info-section {
+  background: rgba(9, 19, 25, 0.65);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  backdrop-filter: blur(16px);
+}
+
+.info-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.info-header h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.info-header p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.visual-card {
+  background: rgba(6, 14, 19, 0.85);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: 0.35s;
+  cursor: pointer;
+}
+
+.visual-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.visual-card-img {
+  height: 115px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(0, 210, 200, 0.25), rgba(4, 10, 14, 0.95));
+}
+
+.visual-card-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6, 14, 19, 1) 0%, transparent 50%);
+}
+
+.visual-card-body {
+  padding: 14px 16px 16px;
+  text-align: center;
+}
+
+.visual-card-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.visual-card-body p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   RIGHT DASHBOARD SIDEBAR (پنل داشبورد سمت راست)
+============================================================ */
+.dashboard-sidebar {
+  background: rgba(8, 17, 23, 0.85);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0 25px rgba(234, 185, 76, 0.04);
+}
+
+.db-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.db-header h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.db-header span {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.db-atom-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-bright);
+  font-size: 20px;
+  box-shadow: 0 0 18px var(--gold-glow);
+}
+
+/* وضعیت سامانه */
+.db-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan-bright);
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* پیشرفت یادگیری + دونات */
+.db-learning-box {
+  background: rgba(14, 28, 36, 0.55);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+}
+
+.donut-wrap svg {
+  width: 86px;
+  height: 86px;
+  transform: rotate(-90deg);
+}
+
+.donut-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 7;
+}
+
+.donut-val {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 33;
+  filter: drop-shadow(0 0 6px var(--cyan));
+}
+
+.donut-label {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.learning-info {
+  flex: 1;
+}
+
+.learning-info h4 {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.learning-info .big-pct {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--cyan-bright);
+  margin-bottom: 4px;
+}
+
+.tiny-wave {
+  width: 100%;
+  height: 24px;
+}
+
+/* نمودار واپاشی */
+.db-chart-box {
+  background: rgba(14, 28, 36, 0.55);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.db-chart-box h4 {
+  font-size: 12px;
+  color: #cfe4e2;
+  margin-bottom: 8px;
+}
+
+.db-chart-container {
+  height: 115px;
+  position: relative;
+}
+
+/* داده‌های کلیدی */
+.db-keydata {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.keydata-item {
+  background: rgba(14, 28, 36, 0.55);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.keydata-item:hover {
+  border-color: var(--border-cyan);
+}
+
+.keydata-item .num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 3px;
+}
+
+.keydata-item .lbl {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* دسترسی سریع */
+.db-quick {
+  background: rgba(14, 28, 36, 0.55);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.db-quick h4 {
+  font-size: 11px;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.quick-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(234, 185, 76, 0.06);
+  border: 1px solid rgba(234, 185, 76, 0.18);
+  font-size: 11px;
+  color: #e6f2f1;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.quick-link:hover {
+  background: rgba(234, 185, 76, 0.18);
+  border-color: var(--gold);
+}
+
+/* ============================================================
+   FOOTER BADGE پایین چپ (به دنیای علم خوش آمدید)
+============================================================ */
+.footer-pill {
+  position: fixed;
+  bottom: 18px;
+  left: 22px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(8, 18, 24, 0.85);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(12px);
+  font-size: 11px;
+  color: #cfe2e0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+}
+
+.footer-pill::before {
+  content: "✦";
+  color: var(--gold-bright);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1250px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .side-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-features-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cards-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+  .hero-card {
+    padding: 28px 22px 20px;
+  }
+}
 </style>
 </head>
-<body>
-<header class="top"><div class="container nav">
-<a class="brand" href="#home"><span class="brand-symbol"><i class="fa-solid fa-atom"></i></span><span><span class="brand-name">FARANO</span><span class="brand-tag">فراتر از دانش امروز</span></span></a>
-<nav class="navlinks" id="navlinks"><a class="active" href="#home">خانه</a><a href="#about">درباره ما</a><a href="#platform">آزمایشگاه</a><a href="#data">داده‌ها</a><a href="#atlas">اطلس جهانی</a><a href="#contact">ارتباط با ما</a></nav>
-<div class="navtools"><button class="login" id="loginBtn"><i class="fa-regular fa-user"></i> ورود / ثبت‌نام</button><button class="round" id="themeBtn" aria-label="تغییر روشنایی"><i class="fa-regular fa-sun"></i></button><button class="round" id="searchBtn" aria-label="جستجو"><i class="fa-solid fa-magnifying-glass"></i></button><button class="menu" id="menuBtn" aria-label="منو"><i class="fa-solid fa-bars"></i></button></div>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="container hero-inner"><div class="hero-copy">
-<div class="pill"><i class="fa-solid fa-circle"></i> پلتفرم تعاملی علوم هسته‌ای</div>
-<h1>فراتر از<span>دانش امروز</span></h1>
-<p class="hero-desc">با FARANO، جهان علم را فقط تماشا نکنید؛ آن را بشناسید، بررسی کنید و با مدل‌های تعاملی تجربه کنید. از ساختار اتم تا کاربردهای صلح‌آمیز انرژی هسته‌ای، یک مسیر علمی برای کشف و یادگیری پیش روی شماست.</p>
-<div class="actions"><a class="btn btn-gold" href="#platform">شروع کاوش علمی <i class="fa-solid fa-arrow-left"></i></a><a class="btn btn-glass" href="#about">کشف فرانو <i class="fa-regular fa-circle-play"></i></a></div>
-<div class="hero-mini"><span><i class="fa-solid fa-atom"></i> فیزیک هسته‌ای</span><span><i class="fa-solid fa-chart-line"></i> تحلیل داده</span><span><i class="fa-solid fa-flask"></i> آزمایشگاه مجازی</span></div>
-</div></div></section>
-<div class="container quick"><div class="quick-grid">
-<a class="quick-card" href="virtual-lab.html"><i class="fa-solid fa-flask"></i><span><b>آزمایشگاه مجازی</b><small>تجربه عملی علم</small></span></a>
-<a class="quick-card" href="#data"><i class="fa-solid fa-database"></i><span><b>مرکز داده‌ها</b><small>تحلیل و بررسی داده‌ها</small></span></a>
-<a class="quick-card" href="#atlas"><i class="fa-solid fa-earth-americas"></i><span><b>اطلس جهانی انرژی</b><small>شناخت وضعیت جهانی</small></span></a>
-<a class="quick-card" href="#insight"><i class="fa-solid fa-brain"></i><span><b>FARANO INSIGHT</b><small>تحلیل و فهم علمی</small></span></a>
-</div></div>
-<section class="section" id="about"><div class="container">
-<div class="section-head"><div class="eyebrow">ABOUT FARANO</div><h2>جهان علم، در دستان شما</h2><p>FARANO یک پلتفرم آموزشی و کاوش علمی در حوزه فیزیک هسته‌ای و فناوری انرژی است؛ محیطی که یادگیری، شبیه‌سازی، تحلیل داده و منابع علمی را در کنار هم قرار می‌دهد.</p></div>
-<div class="about-grid"><article class="about-main"><h3>فرانو؛ فراتر از یک وب‌سایت آموزشی</h3>
-<p>هدف فرانو ساده‌سازی مفاهیم پیچیده علمی بدون قربانی‌کردن دقت آن‌هاست. در این پلتفرم می‌توانید با ساختار اتم و ویژگی‌های هسته آشنا شوید، مفهوم پرتوزایی و نیمه‌عمر را در مدل‌های آموزشی بررسی کنید و مسیر تبدیل انرژی و کاربردهای فناوری هسته‌ای را بشناسید.</p>
-<p>فرانو تلاش می‌کند میان دانش نظری و تجربه تعاملی پیوند ایجاد کند: هر موضوع با توضیح روشن، تصویر یا نمودار مناسب، فعالیت آموزشی و در صورت امکان منبع معتبر همراه می‌شود. داده‌ها و مدل‌ها باید با واحد، تاریخ و توضیح محدودیت‌ها ارائه شوند تا مخاطب فقط عدد نبیند، بلکه معنای آن را بفهمد.</p>
-<p>تمرکز پروژه بر آموزش عمومی، پژوهش دانش‌آموزی، سواد داده و کاربردهای صلح‌آمیز علم در پزشکی، صنعت، کشاورزی و تولید انرژی است.</p>
-</article><div class="about-list">
-<div class="about-item"><i class="fa-solid fa-lightbulb"></i><div><b>یادگیری مفهومی</b><span>توضیح مرحله‌به‌مرحله از مبانی تا موضوعات پیشرفته‌تر.</span></div></div>
-<div class="about-item"><i class="fa-solid fa-cubes"></i><div><b>شبیه‌سازی آموزشی</b><span>مدل‌های دیداری برای مشاهده اثر تغییر پارامترها.</span></div></div>
-<div class="about-item"><i class="fa-solid fa-chart-pie"></i><div><b>تحلیل داده و نمودار</b><span>خواندن داده با توجه به واحد، منبع، تاریخ و عدم قطعیت.</span></div></div>
-<div class="about-item"><i class="fa-solid fa-shield-heart"></i><div><b>علم مسئولانه و ایمنی</b><span>شناخت اصول عمومی ایمنی و کاربردهای غیرنظامی فناوری.</span></div></div>
-</div></div></div></section>
-<section class="section dashboard" id="data"><div class="container">
-<div class="section-head"><div class="eyebrow">FARANO DASHBOARD</div><h2>مرکز فرماندهی علمی</h2><p>یک نمای نمونه از داشبورد فرانو؛ نمودارها و اعداد نمایشی این بخش داده زنده یا آمار رسمی نیستند.</p></div>
-<div class="dash-grid"><div class="dash-panel"><div class="panel-title"><b>نمودار آموزشی نیمه‌عمر</b><span class="live">مدل نمونه</span></div><div class="chart-wrap"><canvas id="decayChart"></canvas></div></div>
-<div class="dash-panel"><div class="panel-title"><b>نمای کلی پلتفرم</b><span class="live">دموی رابط کاربری</span></div><div class="stat-ring">85%</div><div class="stats"><div class="stat"><strong>۰۴</strong><span>حوزه اصلی یادگیری</span></div><div class="stat"><strong>۰۳</strong><span>مدل آموزشی نمونه</span></div><div class="stat"><strong>۲۴</strong><span>موضوع پیشنهادی</span></div><div class="stat"><strong>۰۱</strong><span>مسیر کاوش علمی</span></div></div></div></div>
-</div></section>
-<section class="section" id="platform"><div class="container"><div class="section-head"><div class="eyebrow">EXPLORE FARANO</div><h2>بخش‌های اصلی فرانو</h2><p>هر بخش یک درگاه برای پرسیدن، دیدن و تحلیل‌کردن است. برای ورود به بخش‌ها از کارت‌های زیر استفاده کنید.</p></div>
-<div class="features-grid">
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-atom"></i></div><div class="feature-body"><h3>فیزیک هسته‌ای</h3><p>از ذرات زیراتمی و ایزوتوپ‌ها تا مفاهیم پایه انرژی بستگی و واپاشی.</p><a href="atom.html">ورود به بخش <i class="fa-solid fa-arrow-left"></i></a></div></article>
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-earth-americas"></i></div><div class="feature-body"><h3>انرژی جهانی</h3><p>نگاهی آموزشی به ترکیب منابع انرژی و جایگاه انرژی هسته‌ای در جهان.</p><a href="#atlas">کاوش موضوع <i class="fa-solid fa-arrow-left"></i></a></div></article>
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-microscope"></i></div><div class="feature-body"><h3>تحقیق و تحلیل</h3><p>روش خواندن نمودار، ارزیابی منبع و ساختن پرسش علمی قابل بررسی.</p><a href="#insight">بیشتر بدانید <i class="fa-solid fa-arrow-left"></i></a></div></article>
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-flask"></i></div><div class="feature-body"><h3>آزمایشگاه مجازی</h3><p>مدل‌های آموزشی برای بررسی مفاهیمی مانند نیمه‌عمر و تغییرات آن.</p><a href="virtual-lab.html">ورود به آزمایشگاه <i class="fa-solid fa-arrow-left"></i></a></div></article>
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-shield-halved"></i></div><div class="feature-body"><h3>ایمنی پرتویی</h3><p>آشنایی با انواع پرتوها، اصول عمومی حفاظت و کاربردهای ایمن.</p><a href="radiation-safety.html">مطالعه ایمنی <i class="fa-solid fa-arrow-left"></i></a></div></article>
-<article class="feature"><div class="feature-art"><i class="fa-solid fa-book-open"></i></div><div class="feature-body"><h3>دانشنامه علمی</h3><p>واژه‌ها، تعریف‌ها، فرمول‌های آموزشی و منابع برای مطالعه بیشتر.</p><a href="#learning">مسیر یادگیری <i class="fa-solid fa-arrow-left"></i></a></div></article>
-</div></div></section>
-<section class="section" id="learning"><div class="container"><div class="section-head"><div class="eyebrow">LEARNING PATH</div><h2>از کجا شروع کنیم؟</h2><p>مسیر پیشنهادی فرانو از مفاهیم پایه آغاز می‌شود و به کاربرد و تحلیل می‌رسد.</p></div><div class="steps">
-<div class="step"><em>01</em><b>شناخت اتم</b><p>ذرات سازنده ماده، هسته، ایزوتوپ و مدل‌های اتمی.</p></div>
-<div class="step"><em>02</em><b>فهم پدیده‌ها</b><p>پرتوزایی، نیمه‌عمر و مفاهیم پایه انرژی هسته‌ای.</p></div>
-<div class="step"><em>03</em><b>آزمایش و مشاهده</b><p>کار با مدل‌های تعاملی و تفسیر خروجی‌ها.</p></div>
-<div class="step"><em>04</em><b>کاربرد و تحلیل</b><p>بررسی کاربردهای صلح‌آمیز و ارزیابی شواهد علمی.</p></div>
-</div></div></section>
-<section class="section" id="atlas"><div class="container"><div class="section-head"><div class="eyebrow">SCIENCE IN THE WORLD</div><h2>علم در زندگی واقعی</h2><p>فناوری هسته‌ای در حوزه‌های مختلف غیرنظامی نقش دارد؛ شناخت هر کاربرد نیازمند توجه به مزایا، محدودیت‌ها و اصول ایمنی است.</p></div><div class="app-grid">
-<div class="app"><i class="fa-solid fa-hospital"></i><b>پزشکی</b><span>تصویربرداری و درمان</span></div>
-<div class="app"><i class="fa-solid fa-bolt"></i><b>تولید برق</b><span>تولید انرژی الکتریکی</span></div>
-<div class="app"><i class="fa-solid fa-seedling"></i><b>کشاورزی</b><span>پژوهش و بهبود محصولات</span></div>
-<div class="app"><i class="fa-solid fa-industry"></i><b>صنعت</b><span>اندازه‌گیری و کنترل کیفیت</span></div>
-</div></div></section>
-<section class="section" id="insight"><div class="container"><div class="callout"><div><h2>پرسش کن؛ کاوش کن؛ عمیق‌تر بفهم.</h2><p>فرانو برای تبدیل کنجکاوی به یک مسیر یادگیری علمی ساخته می‌شود.</p></div><a class="btn btn-gold" href="virtual-lab.html">ورود به آزمایشگاه <i class="fa-solid fa-arrow-left"></i></a></div></div></section>
-<section class="section" id="contact"><div class="container"><div class="section-head"><div class="eyebrow">CONTACT & PROJECT</div><h2>درباره پروژه و راه‌های دسترسی</h2><p>FARANO یک پروژه آموزشی در حال توسعه است. بخش‌های نمایشی و داده‌های نمونه باید پیش از استفاده پژوهشی با منابع معتبر تکمیل و راستی‌آزمایی شوند.</p><a class="btn btn-glass" style="margin-top:16px" href="https://github.com/rhaswrany-cmyk/farano-science" target="_blank" rel="noopener">مشاهده مخزن پروژه <i class="fa-brands fa-github"></i></a></div></div></section>
-</main>
-<footer><div class="container"><div class="footer-grid">
-<div><div class="brand"><span class="brand-symbol"><i class="fa-solid fa-atom"></i></span><span><span class="brand-name">FARANO</span><span class="brand-tag">فراتر از دانش امروز</span></span></div><p style="margin-top:13px">پلتفرم تعاملی برای یادگیری و کاوش علوم هسته‌ای و کاربردهای صلح‌آمیز آن.</p></div>
-<div><h4>کاوش علمی</h4><ul><li><a href="atom.html">فیزیک هسته‌ای</a></li><li><a href="virtual-lab.html">آزمایشگاه مجازی</a></li><li><a href="radiation-safety.html">ایمنی پرتویی</a></li></ul></div>
-<div><h4>دسترسی سریع</h4><ul><li><a href="#about">درباره فرانو</a></li><li><a href="#data">داشبورد علمی</a></li><li><a href="#atlas">کاربردها</a></li></ul></div>
-<div><h4>منابع پروژه</h4><ul><li><a href="https://github.com/rhaswrany-cmyk/farano-science" target="_blank">مخزن GitHub</a></li><li><a href="#contact">درباره پروژه</a></li></ul></div>
-</div><div class="copy">© ۱۴۰۵ FARANO — فراتر از دانش امروز | محتوای آموزشی با تمرکز بر علم مسئولانه و کاربردهای صلح‌آمیز</div></div></footer>
 
-<!-- نشان FARANO قابل جابه‌جایی با لمس یا ماوس -->
-<div class="draggable-badge" id="dragBadge" role="button" tabindex="0" aria-label="نشان قابل جابه‌جایی FARANO">
- <div class="badge-icon"><i class="fa-solid fa-atom"></i></div><b>FARANO</b><div class="drag-hint">برای جابه‌جایی لمس و بکش</div>
+<body>
+
+<!-- نشانگر شناور سمت چپ -->
+<div class="side-badge">
+  <div class="side-badge-icon">⚛</div>
+  <span>FARANO</span>
 </div>
-<div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="modal-box"><button class="modal-close" id="closeModal" aria-label="بستن">×</button><h3 id="modalTitle">ورود به فرانو</h3><p id="modalText">این بخش در نسخه نمایشی است. برای فعال‌سازی ورود واقعی باید سامانه حساب کاربری و پایگاه داده متصل شود.</p><input id="modalInput" placeholder="عبارت مورد جستجو را بنویسید"><button class="btn btn-gold" id="modalAction">ادامه</button></div></div>
+
+<!-- پیل پایین چپ -->
+<div class="footer-pill">
+  به دنیای علم خوش آمدید...
+</div>
+
+<!-- SHELL اصلی -->
+<div class="app-shell">
+
+  <!-- ستون اصلی سمت چپ -->
+  <div class="main-column">
+
+    <!-- نوار ناوبری بالا -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="nav-brand-icon">⚛</div>
+        <div class="nav-brand-name">FARANO</div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="active">خانه</a>
+        <a href="#about">درباره ما</a>
+        <a href="#lab">آزمایشگاه</a>
+        <a href="#data">داده‌ها</a>
+        <a href="#atlas">اطلس جهانی</a>
+        <a href="#contact">ارتباط با ما</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login">ورود / ثبت‌نام</button>
+        <div class="theme-dot">☀</div>
+      </div>
+    </header>
+
+    <!-- بخش Hero اصلی -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <div class="hero-eyebrow">پلتفرم تعاملی علوم هسته‌ای</div>
+        <h1 class="hero-title">
+          فراتر از<br>
+          <span>دانش امروز</span>
+        </h1>
+        <p class="hero-sub">
+          با FARANO، دنیای علم را تجربه کنید...
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-gold">شروع کاوش علمی ←</button>
+          <button class="btn-outline">کشف بیشتر</button>
+        </div>
+      </div>
+
+      <!-- ۴ کارت شیشه‌ای پایین Hero -->
+      <div class="hero-features-row">
+        <div class="mini-glass-card">
+          <h4>⚛ آزمایشگاه مجازی</h4>
+          <p>تجربه علمی علم</p>
+        </div>
+        <div class="mini-glass-card">
+          <h4>◈ مرکز داده‌ها</h4>
+          <p>تحلیل و بررسی داده‌ها</p>
+        </div>
+        <div class="mini-glass-card">
+          <h4>◎ اطلس جهانی انرژی</h4>
+          <p>بررسی وضعیت جهانی</p>
+        </div>
+        <div class="mini-glass-card">
+          <h4>✧ FARANO INSIGHT</h4>
+          <p>تحلیل عمیق علمی</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش سه کارت تصویری -->
+    <section class="info-section">
+      <div class="info-header">
+        <h2>جهان علم، در دستان شما</h2>
+        <p>FARANO یک پلتفرم پیشرفته برای یادگیری، تحلیل و کاوش در علوم هسته‌ای و انرژی است.</p>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="visual-card">
+          <div class="visual-card-img">
+            <canvas id="atomMini1" width="180" height="110"></canvas>
+          </div>
+          <div class="visual-card-body">
+            <h3>فیزیک هسته‌ای</h3>
+            <p>از ذرات تا انرژی</p>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-img">
+            <canvas id="globeMini" width="180" height="110"></canvas>
+          </div>
+          <div class="visual-card-body">
+            <h3>انرژی جهانی</h3>
+            <p>یک نگاه جامع به آینده انرژی</p>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-img">
+            <canvas id="labMini" width="180" height="110"></canvas>
+          </div>
+          <div class="visual-card-body">
+            <h3>تحقیق و تحلیل</h3>
+            <p>با داده‌ها عمیق‌تر بیندیشید</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ستون داشبورد سمت راست -->
+  <aside class="dashboard-sidebar">
+    <div class="db-header">
+      <div>
+        <h3>FARANO Dashboard</h3>
+        <span>مرکز فرمول‌دهی علمی</span>
+      </div>
+      <div class="db-atom-icon">⚛</div>
+    </div>
+
+    <div class="db-status-row">
+      <span>وضعیت سامانه</span>
+      <span class="status-online">
+        <span class="status-dot"></span>
+        آنلاین
+      </span>
+    </div>
+
+    <div class="db-learning-box">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 86 86">
+          <circle class="donut-bg" cx="43" cy="43" r="35"></circle>
+          <circle class="donut-val" cx="43" cy="43" r="35"></circle>
+        </svg>
+        <div class="donut-label">85%</div>
+      </div>
+      <div class="learning-info">
+        <h4>پیشرفت یادگیری</h4>
+        <div class="big-pct">+85%</div>
+        <svg class="tiny-wave" viewBox="0 0 120 24">
+          <polyline fill="none" stroke="#00d2c8" stroke-width="2"
+            points="0,18 15,14 30,16 45,8 60,12 75,6 90,10 105,4 120,8"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="db-chart-box">
+      <h4>نمودار واپاشی هسته‌ای</h4>
+      <div class="db-chart-container">
+        <canvas id="decayMiniChart"></canvas>
+      </div>
+    </div>
+
+    <div class="db-keydata">
+      <div class="keydata-item">
+        <div class="num">۴۲</div>
+        <div class="lbl">مقالات علمی</div>
+      </div>
+      <div class="keydata-item">
+        <div class="num">۱۲</div>
+        <div class="lbl">نمودار فعال</div>
+      </div>
+      <div class="keydata-item">
+        <div class="num">+۲۵</div>
+        <div class="lbl">منابع آموزشی</div>
+      </div>
+    </div>
+
+    <div class="db-quick">
+      <h4>دسترسی سریع</h4>
+      <a href="#" class="quick-link">
+        <span>آزمایشگاه مجازی</span>
+        <span>‹</span>
+      </a>
+      <a href="#" class="quick-link">
+        <span>مرکز داده‌ها</span>
+        <span>‹</span>
+      </a>
+      <a href="#" class="quick-link">
+        <span>اطلس جهانی</span>
+        <span>‹</span>
+      </a>
+    </div>
+  </aside>
+
+</div>
+
 <script>
-const $=s=>document.querySelector(s),toast=$('#toast');
-function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
-$('#menuBtn').addEventListener('click',()=>$('#navlinks').classList.toggle('open'));
-$('#navlinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
-$('#themeBtn').addEventListener('click',()=>notify('حالت فعلی طراحی: تیره و سینمایی'));
-$('#searchBtn').addEventListener('click',()=>{openModal('جستجو در فرانو','نام موضوع، مفهوم یا بخش موردنظر را وارد کنید.','جستجو');});
-$('#loginBtn').addEventListener('click',()=>openModal('ورود / ثبت‌نام','ورود واقعی پس از اتصال سامانه حساب کاربری فعال می‌شود.','متوجه شدم'));
-function openModal(title,desc,action){$('#modalTitle').textContent=title;$('#modalText').textContent=desc;$('#modalAction').textContent=action;$('#modalInput').style.display=title==='جستجو'?'block':'none';$('#modal').classList.add('show')}
-$('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('show'));
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
-$('#modalAction').addEventListener('click',()=>{const q=$('#modalInput').value.trim();$('#modal').classList.remove('show');if(q){const target=[...document.querySelectorAll('h2,h3')].find(x=>x.textContent.includes(q));if(target)target.scrollIntoView({behavior:'smooth',block:'center'});else notify('موضوعی با این عبارت در صفحه پیدا نشد.')}});
-/* جابه‌جایی نشان با Pointer Events؛ روی موبایل و دسکتاپ */
-const badge=$('#dragBadge');let dragging=false,moved=false,dx=0,dy=0,startX=0,startY=0;
-try{const p=JSON.parse(localStorage.getItem('faranoBadgePosition')||'null');if(p){badge.style.left=p.left;badge.style.top=p.top;badge.style.right='auto';badge.style.bottom='auto'}}catch(e){}
-badge.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;dragging=true;moved=false;startX=e.clientX;startY=e.clientY;const r=badge.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;badge.setPointerCapture(e.pointerId)});
-badge.addEventListener('pointermove',e=>{if(!dragging)return;const x=e.clientX-startX,y=e.clientY-startY;if(Math.abs(x)+Math.abs(y)>5)moved=true;if(!moved)return;const maxX=innerWidth-badge.offsetWidth,maxY=innerHeight-badge.offsetHeight;const left=Math.max(0,Math.min(maxX,e.clientX-dx)),top=Math.max(0,Math.min(maxY,e.clientY-dy));badge.style.left=left+'px';badge.style.top=top+'px';badge.style.right='auto';badge.style.bottom='auto'});
-function endDrag(){if(!dragging)return;dragging=false;if(moved){try{localStorage.setItem('faranoBadgePosition',JSON.stringify({left:badge.style.left,top:badge.style.top}))}catch(e){}notify('جای نشان FARANO ذخیره شد.')}else{notify('برای جابه‌جایی، نشان را لمس کن و بکش.')}}badge.addEventListener('pointerup',endDrag);badge.addEventListener('pointercancel',endDrag);
-badge.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();notify('نشان FARANO را با لمس و کشیدن جابه‌جا کن.')}});
-if(window.Chart){new Chart($('#decayChart'),{type:'line',data:{labels:['۰','۱۰','۲۰','۳۰','۴۰','۵۰'],datasets:[{label:'مقدار باقی‌مانده (مدل آموزشی)',data:[100,71,50,35,25,18],borderColor:'#13cbe0',backgroundColor:'rgba(19,203,224,.12)',fill:true,tension:.35,pointBackgroundColor:'#ffd978',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#b8c8d6',font:{family:'Vazirmatn',size:10}}}},scales:{x:{ticks:{color:'#a6b6c6'},grid:{color:'rgba(255,255,255,.07)'}},y:{beginAtZero:true,ticks:{color:'#a6b6c6'},grid:{color:'rgba(255,255,255,.07)'}}}}})}
+/* ============================================================
+   نمودار واپاشی داشبورد راست
+============================================================ */
+const decayCtx = document.getElementById('decayMiniChart').getContext('2d');
+
+const gradient = decayCtx.createLinearGradient(0, 0, 0, 115);
+gradient.addColorStop(0, 'rgba(0, 210, 200, 0.35)');
+gradient.addColorStop(1, 'rgba(0, 210, 200, 0.0)');
+
+new Chart(decayCtx, {
+  type: 'line',
+  data: {
+    labels: ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20'],
+    datasets: [{
+      data: [100, 82, 67, 55, 45, 37, 30, 25, 20, 17, 14],
+      borderColor: '#00d2c8',
+      backgroundColor: gradient,
+      borderWidth: 2.5,
+      fill: true,
+      tension: 0.4,
+      pointRadius: 0,
+      pointHoverRadius: 5,
+      pointHoverBackgroundColor: '#ffd36e'
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { display: false },
+      y: {
+        min: 0,
+        max: 100,
+        ticks: {
+          color: '#6c8686',
+          font: { size: 9, family: 'Vazirmatn' },
+          stepSize: 50
+        },
+        grid: { color: 'rgba(255,255,255,0.06)' }
+      }
+    }
+  }
+});
+
+/* ============================================================
+   رسم مینیاتوری کارت‌های پایین (اتم، کره، آزمایشگاه)
+============================================================ */
+// ۱) اتم نئونی
+(function drawAtomMini() {
+  const c = document.getElementById('atomMini1');
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function loop() {
+    t += 0.02;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2;
+
+    // مدارها
+    [0, 1.1, 2.2].forEach((rot, i) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot + t * 0.2);
+      ctx.strokeStyle = i === 1 ? 'rgba(234,185,76,0.7)' : 'rgba(0,210,200,0.65)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 55, 20, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // هسته
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 16);
+    g.addColorStop(0, '#fff');
+    g.addColorStop(0.4, '#ffd36e');
+    g.addColorStop(1, 'rgba(234,185,76,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ۲) کره جهانی
+(function drawGlobeMini() {
+  const c = document.getElementById('globeMini');
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function loop() {
+    t += 0.015;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2;
+
+    // کره
+    const g = ctx.createRadialGradient(cx, cy, 5, cx, cy, 48);
+    g.addColorStop(0, 'rgba(0,210,200,0.55)');
+    g.addColorStop(0.6, 'rgba(0,120,160,0.35)');
+    g.addColorStop(1, 'rgba(4,14,20,0.9)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.fill();
+
+    // خطوط عرض جغرافیایی
+    ctx.strokeStyle = 'rgba(0,210,200,0.45)';
+    ctx.lineWidth = 0.9;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + i * 16, 48 * Math.cos(i * 0.4), 6, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // قوس‌های چرخان
+    ctx.strokeStyle = 'rgba(234,185,76,0.55)';
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 48, 18, t + i * 1.2, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ۳) آزمایشگاه/پلاسما
+(function drawLabMini() {
+  const c = document.getElementById('labMini');
+  const ctx = c.getContext('2d');
+  let t = 0;
+
+  function loop() {
+    t += 0.025;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const cx = c.width / 2, cy = c.height / 2;
+
+    // هاله آبی مرکزی
+    const pulse = 1 + Math.sin(t * 2) * 0.08;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 42 * pulse);
+    g.addColorStop(0, 'rgba(255,255,255,0.95)');
+    g.addColorStop(0.35, 'rgba(0,210,200,0.7)');
+    g.addColorStop(1, 'rgba(0,90,140,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    // حلقه‌های تکنولوژیک
+    ctx.strokeStyle = 'rgba(234,185,76,0.6)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 34 + Math.sin(t) * 3, 0, Math.PI * 2);
+    ctx.stroke();
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ============================================================
+   کلیک روی کارت‌های پایین و دکمه‌ها (افکت زنده)
+============================================================ */
+document.querySelectorAll('.mini-glass-card, .visual-card, .quick-link').forEach(el => {
+  el.addEventListener('click', () => {
+    el.style.transform = 'scale(0.97)';
+    setTimeout(() => el.style.transform = '', 180);
+  });
+});
 </script>
 </body>
 </html>
