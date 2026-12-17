@@ -3,816 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050a0e">
+<meta name="theme-color" content="#05090d">
 <title>FARANO | پلتفرم تعاملی علوم هسته‌ای</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 /* ============================================================
-   RESET & VARIABLES
+   ROOT
 ============================================================ */
-:root {
-  --bg-deep: #04090d;
-  --bg-panel: rgba(10, 20, 26, 0.78);
-  --bg-card: rgba(14, 28, 36, 0.72);
-  --bg-card-hover: rgba(20, 40, 52, 0.85);
-  --gold: #eab94c;
-  --gold-bright: #ffd36e;
-  --gold-glow: rgba(234, 185, 76, 0.35);
-  --cyan: #00d2c8;
-  --cyan-bright: #4ef2ea;
-  --cyan-glow: rgba(0, 210, 200, 0.35);
-  --text-main: #eef7f6;
-  --text-muted: #93b0b0;
-  --text-dim: #5f7a7a;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(234, 185, 76, 0.35);
-  --border-cyan: rgba(0, 210, 200, 0.35);
-  --radius-lg: 22px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+:root{
+  --bg:#02070a;
+  --panel:#07131a;
+  --panel2:#0b1c24;
+  --gold:#eab94c;
+  --gold2:#ffd87a;
+  --gold-soft:rgba(234,185,76,.18);
+  --cyan:#00d8c6;
+  --cyan2:#68f7ea;
+  --text:#eef8f7;
+  --muted:#89a5a5;
+  --line:rgba(160,205,202,.14);
+  --shadow:0 22px 65px rgba(0,0,0,.72);
+  --radius:22px;
+  --nav:74px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:#02070a;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 22px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg-deep);
-  color: var(--text-main);
-  font-family: 'Vazirmatn', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-}
-
-/* ============================================================
-   BACKGROUND AMBIENT FX
-============================================================ */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+/* پس‌زمینه سینمایی تیره + خطوط نئونی عمودی سمت چپ */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
   background:
-    radial-gradient(circle at 15% 15%, rgba(0, 210, 200, 0.12), transparent 35%),
-    radial-gradient(circle at 85% 20%, rgba(234, 185, 76, 0.10), transparent 35%),
-    radial-gradient(circle at 50% 85%, rgba(0, 120, 160, 0.15), transparent 45%),
-    linear-gradient(135deg, #03070a 0%, #071219 50%, #04090d 100%);
+    radial-gradient(circle at 6% 48%,rgba(0,190,255,.22),transparent 25%),
+    radial-gradient(circle at 96% 50%,rgba(234,185,76,.12),transparent 30%),
+    radial-gradient(circle at 50% 0%,rgba(0,216,198,.10),transparent 45%),
+    linear-gradient(120deg,#010406 0%,#04111a 48%,#010406 100%);
 }
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(0, 210, 200, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 210, 200, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
-/* ============================================================
-   MAIN SHELL (Wrapper شبیه قاب تصویر)
-============================================================ */
-.app-shell {
-  width: min(1680px, 100%);
-  min-height: calc(100vh - 36px);
-  display: grid;
-  grid-template-columns: 1fr 390px;
-  gap: 18px;
-  position: relative;
-  z-index: 2;
-}
-
-/* ============================================================
-   LEFT FLOATING BADGE (آیکون FARANO سمت چپ)
-============================================================ */
-.side-badge {
-  position: fixed;
-  left: 22px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 92px;
-  padding: 14px 8px;
-  background: rgba(8, 18, 24, 0.85);
-  border: 1px solid var(--border-gold);
-  border-radius: 18px;
-  backdrop-filter: blur(14px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 50;
-  box-shadow:
-    0 0 25px rgba(234, 185, 76, 0.18),
-    inset 0 0 15px rgba(234, 185, 76, 0.08);
-  animation: floatBadge 5s ease-in-out infinite;
-}
-
-@keyframes floatBadge {
-  0%, 100% { transform: translateY(-50%) translateY(0); }
-  50% { transform: translateY(-50%) translateY(-8px); }
-}
-
-.side-badge-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: radial-gradient(circle, rgba(234, 185, 76, 0.25), rgba(8, 18, 24, 0.9));
-  border: 1px solid var(--gold);
-  display: grid;
-  place-items: center;
-  color: var(--gold-bright);
-  font-size: 30px;
-  box-shadow: 0 0 20px var(--gold-glow);
-}
-
-.side-badge span {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--gold-bright);
-}
-
-/* ============================================================
-   MAIN LEFT COLUMN
-============================================================ */
-.main-column {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
-
-/* ============================================================
-   TOP NAVBAR (شیشه‌ای با لوگو و منو)
-============================================================ */
-.top-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 22px;
-  background: rgba(9, 19, 25, 0.72);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.nav-brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  display: grid;
-  place-items: center;
-  color: var(--gold-bright);
-  font-size: 20px;
-  box-shadow: 0 0 15px var(--gold-glow);
-}
-
-.nav-brand-name {
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fff;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #b9d0d0;
-  font-size: 13px;
-  font-weight: 500;
-  transition: 0.3s;
-  position: relative;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--gold-bright);
-}
-
-.nav-links a.active::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: var(--gold);
-  border-radius: 2px;
-  box-shadow: 0 0 10px var(--gold);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.btn-login {
-  padding: 9px 20px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(234, 185, 76, 0.2), rgba(234, 185, 76, 0.08));
-  border: 1px solid var(--gold);
-  color: var(--gold-bright);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 0 18px rgba(234, 185, 76, 0.15);
-}
-
-.btn-login:hover {
-  background: var(--gold);
-  color: #050a0e;
-  box-shadow: 0 0 25px var(--gold-glow);
-}
-
-.theme-dot {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--border-glass);
-  background: rgba(255,255,255,0.04);
-  color: var(--cyan);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-/* ============================================================
-   HERO SECTION (تصویر پس‌زمینه + متن + دکمه‌ها)
-============================================================ */
-.hero-card {
-  position: relative;
-  flex: 1;
-  min-height: 520px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-glass);
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(90deg, rgba(4, 9, 13, 0.92) 0%, rgba(4, 9, 13, 0.45) 48%, rgba(4, 9, 13, 0.15) 100%),
-    url('assets/images/hero.jpg') center/cover no-repeat;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 42px 44px 26px;
+    linear-gradient(90deg,transparent 4.8%,rgba(0,215,255,.55) 5%,transparent 5.2%),
+    linear-gradient(90deg,transparent 6.4%,rgba(0,215,255,.14) 6.55%,transparent 6.7%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px);
 }
 
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* ============================================================
+   MAIN SHELL
+============================================================ */
+.shell{
+  width:min(1680px,100%);
+  min-height:calc(100vh - 36px);
+  display:grid;
+  grid-template-columns:1fr 392px;
+  gap:18px;
+  padding-left:108px;
+  position:relative;
+  z-index:2;
+}
+
+/* ============================================================
+   LEFT FLOATING BADGE + RAIL
+============================================================ */
+.left-rail{
+  position:fixed;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  width:104px;
+  height:340px;
+  z-index:60;
+  pointer-events:none;
+}
+.left-rail .beam{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:14px;border-radius:20px;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,215,255,.75) 15%,rgba(0,215,255,.2) 50%,rgba(0,215,255,.75) 85%,transparent 100%);
+  filter:blur(2px);
+  box-shadow:0 0 30px rgba(0,215,255,.7),0 0 65px rgba(0,215,255,.28);
+}
+.float-card{
+  position:absolute;
+  left:0;top:50%;
+  transform:translateY(-50%);
+  width:92px;
+  padding:12px 8px 10px;
+  border-radius:18px;
+  background:linear-gradient(160deg,rgba(10,26,34,.95),rgba(3,10,14,.98));
+  border:1.5px solid rgba(234,185,76,.75);
+  box-shadow:0 0 28px rgba(234,185,76,.38),inset 0 0 18px rgba(234,185,76,.12);
+  text-align:center;
+  pointer-events:auto;
+  animation:floatCard 5.5s ease-in-out infinite;
+}
+@keyframes floatCard{
+  0%,100%{transform:translateY(-50%) translateY(0);}
+  50%{transform:translateY(-50%) translateY(-7px);}
+}
+.float-card .icon{
+  width:64px;height:64px;margin:0 auto 7px;
+  border-radius:14px;
+  background:radial-gradient(circle,rgba(234,185,76,.28),rgba(2,8,11,.95));
+  border:1px solid rgba(234,185,76,.65);
+  display:grid;place-items:center;
+  color:#ffd87a;font-size:32px;
+  box-shadow:0 0 22px rgba(234,185,76,.6),inset 0 0 16px rgba(234,185,76,.22);
+}
+.float-card span{
+  font-size:11px;font-weight:800;letter-spacing:1.6px;color:#ffd87a;
+}
+.float-card .arrow{
+  position:absolute;right:-15px;top:46%;
+  color:#fff;font-size:26px;
+  text-shadow:0 0 14px #ffd87a,0 0 28px #eab94c;
+  animation:arrowPulse 2.2s ease-in-out infinite;
+}
+@keyframes arrowPulse{
+  0%,100%{transform:translateX(0) scale(1);}
+  50%{transform:translateX(-4px) scale(1.08);}
+}
+
+/* ============================================================
+   MAIN COLUMN
+============================================================ */
+.main-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+
+/* TOP NAV */
+.top-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(8,20,27,.9),rgba(4,11,15,.88));
+  border:1px solid var(--line);
+  box-shadow:0 10px 32px rgba(0,0,0,.6),inset 0 0 24px rgba(0,216,198,.04);
+  backdrop-filter:blur(14px);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-brand .ico{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--gold);
+  display:grid;place-items:center;
+  color:var(--gold2);font-size:18px;
+  box-shadow:0 0 16px rgba(234,185,76,.45);
+}
+.nav-brand b{font-size:16px;font-weight:900;letter-spacing:2.5px;color:#fff;}
+.nav-menu{display:flex;align-items:center;gap:26px;}
+.nav-menu a{
+  position:relative;font-size:12.5px;color:#b4cdcd;transition:.3s;padding-bottom:4px;
+}
+.nav-menu a:hover,.nav-menu a.active{color:var(--gold2);font-weight:700;}
+.nav-menu a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  box-shadow:0 0 12px var(--gold);
+}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-login{
+  padding:9px 20px;border-radius:999px;font-size:12px;font-weight:800;
+  color:#ffd87a;background:linear-gradient(180deg,rgba(234,185,76,.22),rgba(234,185,76,.08));
+  border:1px solid rgba(234,185,76,.72);cursor:pointer;
+  box-shadow:0 0 18px rgba(234,185,76,.3),inset 0 0 12px rgba(234,185,76,.14);
+  transition:.3s;
+}
+.btn-login:hover{background:linear-gradient(180deg,#ffd87a,#eab94c);color:#04111a;}
+.theme-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,216,198,.08);border:1px solid rgba(0,216,198,.35);
+  color:#68f7ea;display:grid;place-items:center;cursor:pointer;font-size:13px;
+}
+
+/* ============================================================
+   HERO FRAME
+============================================================ */
+.hero-frame{
+  position:relative;flex:1;min-height:530px;
+  border-radius:22px;overflow:hidden;
+  border:1px solid rgba(0,216,198,.18);
+  background:url('assets/images/hero.jpg') center/cover no-repeat;
+  box-shadow:0 20px 55px rgba(0,0,0,.78),inset 0 0 70px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:38px 40px 22px;
+}
+.hero-frame::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(circle at 25% 30%, rgba(0, 210, 200, 0.08), transparent 45%),
-    linear-gradient(0deg, rgba(4, 9, 13, 0.95) 0%, transparent 35%);
-  pointer-events: none;
+    linear-gradient(90deg,rgba(2,8,12,.95) 0%,rgba(2,8,12,.72) 34%,rgba(2,8,12,.25) 65%,rgba(2,8,12,.10) 100%),
+    linear-gradient(0deg,rgba(2,7,10,.97) 0%,rgba(2,7,10,.35) 36%,transparent 62%);
 }
+.hero-frame::after{
+  content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(0,216,198,.16),inset 0 0 90px rgba(0,170,220,.12);
+}
+.hero-content{position:relative;z-index:2;max-width:520px;}
+.hero-eyebrow{font-size:11.5px;color:#68f7ea;margin-bottom:10px;text-shadow:0 0 12px rgba(0,216,198,.55);}
+.hero-title{
+  font-size:clamp(40px,4.8vw,64px);font-weight:900;line-height:1.24;
+  color:#f4fbfb;text-shadow:0 6px 26px rgba(0,0,0,.85);margin-bottom:12px;
+}
+.hero-title span{color:var(--gold2);text-shadow:0 0 34px rgba(234,185,76,.55);}
+.hero-sub{font-size:13px;color:#c3d8d7;margin-bottom:24px;text-shadow:0 2px 10px rgba(0,0,0,.8);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-gold{
+  padding:11px 26px;border-radius:999px;border:none;
+  background:linear-gradient(180deg,#ffd87a,#eab94c);
+  color:#04111a;font-size:12.5px;font-weight:900;cursor:pointer;
+  box-shadow:0 10px 26px rgba(234,185,76,.45),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:.3s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(234,185,76,.6);}
+.btn-ghost{
+  padding:11px 24px;border-radius:999px;
+  background:rgba(6,18,24,.62);border:1px solid rgba(255,255,255,.22);
+  color:#eaf7f6;font-size:12.5px;font-weight:700;cursor:pointer;
+  backdrop-filter:blur(8px);transition:.3s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:#68f7ea;color:#68f7ea;box-shadow:0 0 20px rgba(0,216,198,.35);}
 
-.hero-text {
-  position: relative;
-  z-index: 3;
-  max-width: 520px;
+/* 4 کارت شیشه‌ای */
+.hero-cards{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
 }
-
-.hero-eyebrow {
-  color: var(--cyan-bright);
-  font-size: 12px;
-  margin-bottom: 12px;
-  letter-spacing: 1px;
+.h-card{
+  padding:12px 14px;border-radius:13px;
+  background:linear-gradient(180deg,rgba(10,26,34,.78),rgba(4,12,16,.82));
+  border:1px solid rgba(255,255,255,.09);
+  backdrop-filter:blur(12px);cursor:pointer;transition:.3s;
+  box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 18px rgba(0,216,198,.05);
 }
-
-.hero-title {
-  font-size: clamp(38px, 4.8vw, 64px);
-  font-weight: 900;
-  line-height: 1.25;
-  margin-bottom: 14px;
-  color: #fff;
-  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
+.h-card:hover{border-color:rgba(0,216,198,.45);transform:translateY(-4px);}
+.h-card h4{
+  font-size:12px;font-weight:800;color:#fff;margin-bottom:4px;
+  display:flex;align-items:center;gap:6px;
 }
-
-.hero-title span {
-  color: var(--gold-bright);
-  text-shadow: 0 0 35px rgba(234, 185, 76, 0.45);
-}
-
-.hero-sub {
-  font-size: 14px;
-  color: #c4d6d5;
-  line-height: 1.9;
-  margin-bottom: 26px;
-}
-
-.hero-cta-row {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.btn-gold {
-  padding: 12px 26px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #eab94c, #ffd978);
-  color: #070c0f;
-  font-size: 13px;
-  font-weight: 800;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 8px 25px rgba(234, 185, 76, 0.35);
-  transition: 0.3s;
-}
-
-.btn-gold:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(234, 185, 76, 0.55);
-}
-
-.btn-outline {
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: rgba(10, 25, 30, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: 0.3s;
-}
-
-.btn-outline:hover {
-  border-color: var(--cyan);
-  color: var(--cyan-bright);
-  box-shadow: 0 0 18px var(--cyan-glow);
-}
-
-/* کارت‌های شیشه‌ای ۴گانه پایین Hero */
-.hero-features-row {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.mini-glass-card {
-  background: rgba(8, 18, 24, 0.72);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  backdrop-filter: blur(14px);
-  transition: 0.3s;
-  cursor: pointer;
-}
-
-.mini-glass-card:hover {
-  border-color: var(--border-cyan);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(0, 210, 200, 0.12);
-}
-
-.mini-glass-card h4 {
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 5px;
-}
-
-.mini-glass-card p {
-  font-size: 11px;
-  color: var(--text-muted);
-}
+.h-card h4 i{color:var(--gold2);font-size:13px;}
+.h-card p{font-size:10px;color:var(--muted);}
 
 /* ============================================================
-   SECOND ROW (سه کارت تصویری پایین)
+   BOTTOM INFO (3 کارت تصویری)
 ============================================================ */
-.info-section {
-  background: rgba(9, 19, 25, 0.65);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  padding: 24px 26px;
-  backdrop-filter: blur(16px);
+.info-block{
+  border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(7,18,24,.84),rgba(3,9,12,.9));
+  padding:18px 20px 16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 30px rgba(0,216,198,.03);
 }
-
-.info-header {
-  text-align: center;
-  margin-bottom: 20px;
+.info-head{text-align:center;margin-bottom:14px;}
+.info-head h2{
+  font-size:18px;font-weight:900;color:#ffd87a;
+  text-shadow:0 0 22px rgba(234,185,76,.35);margin-bottom:4px;
 }
-
-.info-header h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--gold-bright);
-  margin-bottom: 6px;
+.info-head p{font-size:11.5px;color:var(--muted);}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.v-card{
+  position:relative;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);background:#04101a;
+  cursor:pointer;transition:.35s;min-height:155px;
+  display:flex;flex-direction:column;justify-content:flex-end;
 }
-
-.info-header p {
-  font-size: 12px;
-  color: var(--text-muted);
+.v-card:hover{transform:translateY(-5px);border-color:rgba(234,185,76,.5);box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 28px rgba(234,185,76,.18);}
+.v-card .v-img{position:absolute;inset:0;z-index:1;display:grid;place-items:center;}
+.v-card .v-img canvas{width:100%;height:100%;display:block;}
+.v-card::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(0deg,rgba(2,8,12,.96) 0%,rgba(2,8,12,.5) 45%,rgba(2,8,12,.08) 100%);
 }
-
-.cards-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.visual-card {
-  background: rgba(6, 14, 19, 0.85);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: 0.35s;
-  cursor: pointer;
-}
-
-.visual-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-gold);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-}
-
-.visual-card-img {
-  height: 115px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, rgba(0, 210, 200, 0.25), rgba(4, 10, 14, 0.95));
-}
-
-.visual-card-img::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(6, 14, 19, 1) 0%, transparent 50%);
-}
-
-.visual-card-body {
-  padding: 14px 16px 16px;
-  text-align: center;
-}
-
-.visual-card-body h3 {
-  font-size: 14px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 5px;
-}
-
-.visual-card-body p {
-  font-size: 11px;
-  color: var(--text-muted);
-}
+.v-body{position:relative;z-index:3;padding:12px 14px;text-align:center;}
+.v-body h3{font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;}
+.v-body p{font-size:10px;color:var(--muted);}
 
 /* ============================================================
-   RIGHT DASHBOARD SIDEBAR (پنل داشبورد سمت راست)
+   RIGHT DASHBOARD
 ============================================================ */
-.dashboard-sidebar {
-  background: rgba(8, 17, 23, 0.85);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-  backdrop-filter: blur(20px);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.55),
-    inset 0 0 25px rgba(234, 185, 76, 0.04);
+.dash{
+  border-radius:22px;border:1px solid rgba(234,185,76,.26);
+  background:linear-gradient(180deg,rgba(8,19,25,.94),rgba(3,9,12,.97));
+  box-shadow:0 20px 55px rgba(0,0,0,.72),inset 0 0 40px rgba(234,185,76,.05);
+  padding:16px 16px 14px;
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
 }
-
-.db-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-glass);
+.dash-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);}
+.dash-head h3{font-size:14px;font-weight:800;color:#fff;}
+.dash-head small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;}
+.dash-atom{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(234,185,76,.6);display:grid;place-items:center;
+  color:#ffd87a;font-size:19px;
+  box-shadow:0 0 20px rgba(234,185,76,.45),inset 0 0 14px rgba(234,185,76,.22);
 }
-
-.db-header h3 {
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
+.dash-status{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);}
+.online{display:inline-flex;align-items:center;gap:6px;color:#68f7ea;font-weight:800;text-shadow:0 0 10px rgba(0,216,198,.55);}
+.online i{width:8px;height:8px;border-radius:50%;background:#00d8c6;box-shadow:0 0 10px #00d8c6,0 0 20px rgba(0,216,198,.7);}
+.learn-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px;border-radius:15px;background:rgba(10,26,34,.55);border:1px solid rgba(255,255,255,.06);
 }
-
-.db-header span {
-  font-size: 10px;
-  color: var(--text-muted);
+.donut{position:relative;width:88px;height:88px;flex:0 0 88px;}
+.donut svg{width:88px;height:88px;transform:rotate(-90deg);}
+.donut circle{fill:none;stroke-width:8;stroke-linecap:round;}
+.donut .bg{stroke:rgba(255,255,255,.08);}
+.donut .fg{stroke:#00d8c6;stroke-dasharray:221;stroke-dashoffset:33;filter:drop-shadow(0 0 6px rgba(0,216,198,.8));}
+.donut .txt{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;}
+.learn-info{flex:1;text-align:right;}
+.learn-info h5{font-size:11px;color:#a9c2c2;margin-bottom:4px;font-weight:600;}
+.learn-info .pct{font-size:20px;font-weight:900;color:#00d8c6;text-shadow:0 0 14px rgba(0,216,198,.45);margin-bottom:4px;}
+.learn-info .spark{width:100%;height:26px;}
+.chart-box{padding:10px 12px 8px;border-radius:15px;background:rgba(10,26,34,.55);border:1px solid rgba(255,255,255,.06);}
+.chart-box h5{font-size:11.5px;color:#cfe3e2;margin-bottom:6px;font-weight:700;}
+.chart-wrap{height:118px;position:relative;}
+.keydata{padding:10px 12px;border-radius:15px;background:rgba(10,26,34,.55);border:1px solid rgba(255,255,255,.06);}
+.keydata h5{font-size:11.5px;color:#cfe3e2;margin-bottom:8px;font-weight:700;}
+.k-list{display:flex;flex-direction:column;gap:7px;}
+.k-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#a9c2c2;}
+.k-row .k-right{display:flex;align-items:center;gap:8px;}
+.k-row .k-ico{
+  width:24px;height:24px;border-radius:8px;
+  background:rgba(234,185,76,.10);border:1px solid rgba(234,185,76,.25);
+  display:grid;place-items:center;color:#ffd87a;font-size:12px;
 }
-
-.db-atom-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  display: grid;
-  place-items: center;
-  color: var(--gold-bright);
-  font-size: 20px;
-  box-shadow: 0 0 18px var(--gold-glow);
+.k-row b{color:#ffd87a;font-size:12px;font-weight:800;}
+.quick-box{padding:10px 10px 11px;border-radius:15px;background:linear-gradient(180deg,rgba(234,185,76,.10),rgba(234,185,76,.03));border:1px solid rgba(234,185,76,.32);}
+.quick-box h5{font-size:11px;color:#ffd87a;margin-bottom:8px;font-weight:800;}
+.q-link{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 10px;border-radius:9px;background:rgba(2,9,12,.55);
+  border:1px solid rgba(234,185,76,.22);font-size:10.5px;color:#eaf7f6;
+  text-decoration:none;margin-bottom:6px;transition:.3s;
 }
-
-/* وضعیت سامانه */
-.db-status-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.status-online {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--cyan-bright);
-  font-weight: 700;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
-}
-
-/* پیشرفت یادگیری + دونات */
-.db-learning-box {
-  background: rgba(14, 28, 36, 0.55);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.donut-wrap {
-  position: relative;
-  width: 86px;
-  height: 86px;
-  display: grid;
-  place-items: center;
-}
-
-.donut-wrap svg {
-  width: 86px;
-  height: 86px;
-  transform: rotate(-90deg);
-}
-
-.donut-bg {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 7;
-}
-
-.donut-val {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 33;
-  filter: drop-shadow(0 0 6px var(--cyan));
-}
-
-.donut-label {
-  position: absolute;
-  font-size: 15px;
-  font-weight: 800;
-  color: #fff;
-}
-
-.learning-info {
-  flex: 1;
-}
-
-.learning-info h4 {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.learning-info .big-pct {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--cyan-bright);
-  margin-bottom: 4px;
-}
-
-.tiny-wave {
-  width: 100%;
-  height: 24px;
-}
-
-/* نمودار واپاشی */
-.db-chart-box {
-  background: rgba(14, 28, 36, 0.55);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-md);
-  padding: 12px;
-}
-
-.db-chart-box h4 {
-  font-size: 12px;
-  color: #cfe4e2;
-  margin-bottom: 8px;
-}
-
-.db-chart-container {
-  height: 115px;
-  position: relative;
-}
-
-/* داده‌های کلیدی */
-.db-keydata {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.keydata-item {
-  background: rgba(14, 28, 36, 0.55);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-sm);
-  padding: 10px 8px;
-  text-align: center;
-  transition: 0.3s;
-}
-
-.keydata-item:hover {
-  border-color: var(--border-cyan);
-}
-
-.keydata-item .num {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--gold-bright);
-  margin-bottom: 3px;
-}
-
-.keydata-item .lbl {
-  font-size: 9px;
-  color: var(--text-muted);
-}
-
-/* دسترسی سریع */
-.db-quick {
-  background: rgba(14, 28, 36, 0.55);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.db-quick h4 {
-  font-size: 11px;
-  color: var(--gold-bright);
-  margin-bottom: 2px;
-}
-
-.quick-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: rgba(234, 185, 76, 0.06);
-  border: 1px solid rgba(234, 185, 76, 0.18);
-  font-size: 11px;
-  color: #e6f2f1;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.quick-link:hover {
-  background: rgba(234, 185, 76, 0.18);
-  border-color: var(--gold);
-}
+.q-link:last-child{margin-bottom:0;}
+.q-link:hover{background:rgba(234,185,76,.16);border-color:#eab94c;}
+.q-link span.arrow{color:#ffd87a;}
 
 /* ============================================================
-   FOOTER BADGE پایین چپ (به دنیای علم خوش آمدید)
+   FOOTER PILL پایین چپ
 ============================================================ */
-.footer-pill {
-  position: fixed;
-  bottom: 18px;
-  left: 22px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: rgba(8, 18, 24, 0.85);
-  border: 1px solid var(--border-glass);
-  backdrop-filter: blur(12px);
-  font-size: 11px;
-  color: #cfe2e0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 50;
+.pill-left{
+  position:fixed;left:20px;bottom:18px;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:999px;
+  background:rgba(6,17,23,.88);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);font-size:10.5px;color:#bdd5d4;
+  z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.55);
 }
+.pill-left i{color:#ffd87a;font-size:13px;text-shadow:0 0 10px rgba(234,185,76,.8);}
 
-.footer-pill::before {
-  content: "✦";
-  color: var(--gold-bright);
+/* ============================================================
+   MODAL پنل کاربری و شخصی‌سازی (مخفی، با کلیک روی ورود باز می‌شود)
+============================================================ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(2,7,10,.78);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  width:min(880px,100%);max-height:90vh;overflow-y:auto;
+  border-radius:22px;padding:22px;
+  background:linear-gradient(180deg,rgba(10,24,31,.97),rgba(3,10,14,.98));
+  border:1px solid rgba(234,185,76,.35);
+  box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 40px rgba(234,185,76,.05);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.modal-head h3{font-size:16px;color:#ffd87a;}
+.modal-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:15px;
+}
+.studio-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.studio-tab{
+  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);color:#c6d8d6;font-size:11.5px;font-weight:700;cursor:pointer;transition:.25s;
+}
+.studio-tab:hover{border-color:var(--cyan);color:var(--cyan);}
+.studio-tab.active{background:rgba(234,185,76,.18);border-color:var(--gold);color:#ffd87a;}
+.studio-pane{display:none;}
+.studio-pane.active{display:block;}
+.form-row{margin-bottom:12px;}
+.form-row label{display:block;font-size:11px;color:#c8d8d7;margin-bottom:5px;}
+.form-row input{
+  width:100%;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:#fff;font-size:12px;outline:none;
+}
+.form-row input:focus{border-color:var(--cyan);}
+.setting-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);margin-bottom:9px;
+}
+.setting-row h4{font-size:12.5px;color:#eaf5f4;}
+.setting-row p{font-size:10px;color:var(--muted);}
+.privacy-note{
+  padding:12px 14px;border-radius:12px;
+  background:rgba(234,185,76,.07);border:1px solid rgba(234,185,76,.32);
+  font-size:11px;color:#e6d5a8;line-height:1.9;margin-top:12px;
+}
+.btn-danger{
+  border:1px solid rgba(255,90,110,.45);background:rgba(255,90,110,.10);
+  color:#ff9aa8;border-radius:10px;padding:9px 16px;font-size:11.5px;font-weight:700;
+  cursor:pointer;margin-left:8px;
 }
 
 /* ============================================================
    RESPONSIVE
 ============================================================ */
-@media (max-width: 1250px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-  }
-  .side-badge {
-    display: none;
-  }
+@media (max-width:1280px){
+  .shell{grid-template-columns:1fr;padding-left:0;}
+  .left-rail{display:none;}
 }
-
-@media (max-width: 860px) {
-  .hero-features-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .cards-grid-3 {
-    grid-template-columns: 1fr;
-  }
-  .nav-links {
-    display: none;
-  }
-  .hero-card {
-    padding: 28px 22px 20px;
-  }
+@media (max-width:860px){
+  .nav-menu{display:none;}
+  .hero-cards{grid-template-columns:repeat(2,1fr);}
+  .cards-3{grid-template-columns:1fr;}
+  .pill-left{left:10px;bottom:10px;font-size:9.5px;}
 }
 </style>
 </head>
-
 <body>
 
-<!-- نشانگر شناور سمت چپ -->
-<div class="side-badge">
-  <div class="side-badge-icon">⚛</div>
-  <span>FARANO</span>
+<!-- قاب و کارت شناور سمت چپ -->
+<div class="left-rail">
+  <div class="beam"></div>
+  <div class="float-card">
+    <div class="icon"><i class="fa-solid fa-atom"></i></div>
+    <span>FARANO</span>
+    <div class="arrow">➤</div>
+  </div>
 </div>
 
 <!-- پیل پایین چپ -->
-<div class="footer-pill">
-  به دنیای علم خوش آمدید...
-</div>
+<div class="pill-left"><i class="fa-solid fa-wave-square"></i> به دنیای علم خوش آمدید...</div>
 
 <!-- SHELL اصلی -->
-<div class="app-shell">
+<div class="shell">
 
-  <!-- ستون اصلی سمت چپ -->
-  <div class="main-column">
+  <!-- ستون اصلی -->
+  <div class="main-col">
 
-    <!-- نوار ناوبری بالا -->
+    <!-- TOP NAV -->
     <header class="top-nav">
       <div class="nav-brand">
-        <div class="nav-brand-icon">⚛</div>
-        <div class="nav-brand-name">FARANO</div>
+        <div class="ico"><i class="fa-solid fa-atom"></i></div>
+        <b>FARANO</b>
       </div>
-
-      <nav class="nav-links">
+      <nav class="nav-menu">
         <a href="#" class="active">خانه</a>
         <a href="#about">درباره ما</a>
         <a href="#lab">آزمایشگاه</a>
@@ -820,343 +474,353 @@ body::after {
         <a href="#atlas">اطلس جهانی</a>
         <a href="#contact">ارتباط با ما</a>
       </nav>
-
-      <div class="nav-actions">
-        <button class="btn-login">ورود / ثبت‌نام</button>
-        <div class="theme-dot">☀</div>
+      <div class="nav-right">
+        <button class="btn-login" id="openLogin">ورود / ثبت‌نام</button>
+        <div class="theme-btn"><i class="fa-solid fa-sun"></i></div>
       </div>
     </header>
 
-    <!-- بخش Hero اصلی -->
-    <section class="hero-card">
-      <div class="hero-text">
+    <!-- HERO -->
+    <section class="hero-frame">
+      <div class="hero-content">
         <div class="hero-eyebrow">پلتفرم تعاملی علوم هسته‌ای</div>
-        <h1 class="hero-title">
-          فراتر از<br>
-          <span>دانش امروز</span>
-        </h1>
-        <p class="hero-sub">
-          با FARANO، دنیای علم را تجربه کنید...
-        </p>
-        <div class="hero-cta-row">
-          <button class="btn-gold">شروع کاوش علمی ←</button>
-          <button class="btn-outline">کشف بیشتر</button>
+        <h1 class="hero-title">فراتر از<br><span>دانش امروز</span></h1>
+        <p class="hero-sub">با FARANO، دنیای علم را تجربه کنید...</p>
+        <div class="hero-btns">
+          <button class="btn-gold">شروع کاوش علمی <span>‹</span></button>
+          <button class="btn-ghost">کشف بیشتر <span>‹</span></button>
         </div>
       </div>
 
-      <!-- ۴ کارت شیشه‌ای پایین Hero -->
-      <div class="hero-features-row">
-        <div class="mini-glass-card">
-          <h4>⚛ آزمایشگاه مجازی</h4>
+      <div class="hero-cards">
+        <div class="h-card">
+          <h4><i class="fa-solid fa-atom"></i> آزمایشگاه مجازی</h4>
           <p>تجربه علمی علم</p>
         </div>
-        <div class="mini-glass-card">
-          <h4>◈ مرکز داده‌ها</h4>
+        <div class="h-card">
+          <h4><i class="fa-solid fa-database"></i> مرکز داده‌ها</h4>
           <p>تحلیل و بررسی داده‌ها</p>
         </div>
-        <div class="mini-glass-card">
-          <h4>◎ اطلس جهانی انرژی</h4>
+        <div class="h-card">
+          <h4><i class="fa-solid fa-globe"></i> اطلس جهانی انرژی</h4>
           <p>بررسی وضعیت جهانی</p>
         </div>
-        <div class="mini-glass-card">
-          <h4>✧ FARANO INSIGHT</h4>
+        <div class="h-card">
+          <h4><i class="fa-solid fa-wand-magic-sparkles"></i> FARANO INSIGHT</h4>
           <p>تحلیل عمیق علمی</p>
         </div>
       </div>
     </section>
 
-    <!-- بخش سه کارت تصویری -->
-    <section class="info-section">
-      <div class="info-header">
+    <!-- سه کارت تصویری -->
+    <section class="info-block">
+      <div class="info-head">
         <h2>جهان علم، در دستان شما</h2>
         <p>FARANO یک پلتفرم پیشرفته برای یادگیری، تحلیل و کاوش در علوم هسته‌ای و انرژی است.</p>
       </div>
-
-      <div class="cards-grid-3">
-        <div class="visual-card">
-          <div class="visual-card-img">
-            <canvas id="atomMini1" width="180" height="110"></canvas>
-          </div>
-          <div class="visual-card-body">
-            <h3>فیزیک هسته‌ای</h3>
-            <p>از ذرات تا انرژی</p>
-          </div>
+      <div class="cards-3">
+        <div class="v-card">
+          <div class="v-img"><canvas id="cvAtom" width="360" height="200"></canvas></div>
+          <div class="v-body"><h3>فیزیک هسته‌ای</h3><p>از ذرات تا انرژی</p></div>
         </div>
-
-        <div class="visual-card">
-          <div class="visual-card-img">
-            <canvas id="globeMini" width="180" height="110"></canvas>
-          </div>
-          <div class="visual-card-body">
-            <h3>انرژی جهانی</h3>
-            <p>یک نگاه جامع به آینده انرژی</p>
-          </div>
+        <div class="v-card">
+          <div class="v-img"><canvas id="cvGlobe" width="360" height="200"></canvas></div>
+          <div class="v-body"><h3>انرژی جهانی</h3><p>یک نگاه جامع به آینده انرژی</p></div>
         </div>
-
-        <div class="visual-card">
-          <div class="visual-card-img">
-            <canvas id="labMini" width="180" height="110"></canvas>
-          </div>
-          <div class="visual-card-body">
-            <h3>تحقیق و تحلیل</h3>
-            <p>با داده‌ها عمیق‌تر بیندیشید</p>
-          </div>
+        <div class="v-card">
+          <div class="v-img"><canvas id="cvLab" width="360" height="200"></canvas></div>
+          <div class="v-body"><h3>تحقیق و تحلیل</h3><p>با داده‌ها عمیق‌تر بیندیشید</p></div>
         </div>
       </div>
     </section>
 
   </div>
 
-  <!-- ستون داشبورد سمت راست -->
-  <aside class="dashboard-sidebar">
-    <div class="db-header">
+  <!-- داشبورد سمت راست -->
+  <aside class="dash">
+    <div class="dash-head">
       <div>
         <h3>FARANO Dashboard</h3>
-        <span>مرکز فرمول‌دهی علمی</span>
+        <small>مرکز فرمول‌دهی علمی</small>
       </div>
-      <div class="db-atom-icon">⚛</div>
+      <div class="dash-atom"><i class="fa-solid fa-atom"></i></div>
     </div>
 
-    <div class="db-status-row">
+    <div class="dash-status">
       <span>وضعیت سامانه</span>
-      <span class="status-online">
-        <span class="status-dot"></span>
-        آنلاین
-      </span>
+      <span class="online"><i></i> آنلاین</span>
     </div>
 
-    <div class="db-learning-box">
-      <div class="donut-wrap">
-        <svg viewBox="0 0 86 86">
-          <circle class="donut-bg" cx="43" cy="43" r="35"></circle>
-          <circle class="donut-val" cx="43" cy="43" r="35"></circle>
+    <div class="learn-box">
+      <div class="donut">
+        <svg viewBox="0 0 88 88">
+          <circle class="bg" cx="44" cy="44" r="36"></circle>
+          <circle class="fg" cx="44" cy="44" r="36"></circle>
         </svg>
-        <div class="donut-label">85%</div>
+        <div class="txt">85%</div>
       </div>
-      <div class="learning-info">
-        <h4>پیشرفت یادگیری</h4>
-        <div class="big-pct">+85%</div>
-        <svg class="tiny-wave" viewBox="0 0 120 24">
-          <polyline fill="none" stroke="#00d2c8" stroke-width="2"
+      <div class="learn-info">
+        <h5>پیشرفت یادگیری</h5>
+        <div class="pct">+85%</div>
+        <svg class="spark" viewBox="0 0 120 24">
+          <polyline fill="none" stroke="#00d8c6" stroke-width="2"
             points="0,18 15,14 30,16 45,8 60,12 75,6 90,10 105,4 120,8"/>
         </svg>
       </div>
     </div>
 
-    <div class="db-chart-box">
-      <h4>نمودار واپاشی هسته‌ای</h4>
-      <div class="db-chart-container">
-        <canvas id="decayMiniChart"></canvas>
+    <div class="chart-box">
+      <h5>نمودار واپاشی هسته‌ای</h5>
+      <div class="chart-wrap"><canvas id="decayMiniChart"></canvas></div>
+    </div>
+
+    <div class="keydata">
+      <h5>داده‌های کلیدی</h5>
+      <div class="k-list">
+        <div class="k-row">
+          <span>مقادیر علمی</span>
+          <div class="k-right"><b>۴۲</b><div class="k-ico"><i class="fa-solid fa-flask"></i></div></div>
+        </div>
+        <div class="k-row">
+          <span>نمودار فعال</span>
+          <div class="k-right"><b>۱۲</b><div class="k-ico"><i class="fa-solid fa-chart-column"></i></div></div>
+        </div>
+        <div class="k-row">
+          <span>منابع آموزشی</span>
+          <div class="k-right"><b>+۲۵</b><div class="k-ico"><i class="fa-solid fa-book-open"></i></div></div>
+        </div>
       </div>
     </div>
 
-    <div class="db-keydata">
-      <div class="keydata-item">
-        <div class="num">۴۲</div>
-        <div class="lbl">مقالات علمی</div>
-      </div>
-      <div class="keydata-item">
-        <div class="num">۱۲</div>
-        <div class="lbl">نمودار فعال</div>
-      </div>
-      <div class="keydata-item">
-        <div class="num">+۲۵</div>
-        <div class="lbl">منابع آموزشی</div>
-      </div>
-    </div>
-
-    <div class="db-quick">
-      <h4>دسترسی سریع</h4>
-      <a href="#" class="quick-link">
-        <span>آزمایشگاه مجازی</span>
-        <span>‹</span>
-      </a>
-      <a href="#" class="quick-link">
-        <span>مرکز داده‌ها</span>
-        <span>‹</span>
-      </a>
-      <a href="#" class="quick-link">
-        <span>اطلس جهانی</span>
-        <span>‹</span>
-      </a>
+    <div class="quick-box">
+      <h5>دسترسی سریع</h5>
+      <a href="#" class="q-link"><span>آزمایشگاه مجازی</span><span class="arrow">‹</span></a>
+      <a href="#" class="q-link"><span>مرکز داده‌ها</span><span class="arrow">‹</span></a>
+      <a href="#" class="q-link"><span>اطلس جهانی</span><span class="arrow">‹</span></a>
     </div>
   </aside>
 
 </div>
 
+<!-- ============================================================
+     MODAL پنل کاربری و شخصی‌سازی (همه موارد درخواستی شما)
+============================================================ -->
+<div class="modal-overlay" id="studioModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i class="fa-solid fa-user-gear"></i> مرکز شخصی‌سازی و حساب کاربری FARANO</h3>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+
+    <div class="studio-tabs">
+      <button class="studio-tab active" data-tab="auth">ثبت‌نام و ورود</button>
+      <button class="studio-tab" data-tab="activity">تاریخچه فعالیت</button>
+      <button class="studio-tab" data-tab="exams">تاریخچه آزمون‌ها</button>
+      <button class="studio-tab" data-tab="achieve">افتخارات</button>
+      <button class="studio-tab" data-tab="saved">مطالب ذخیره‌شده</button>
+      <button class="studio-tab" data-tab="notify">تنظیمات اعلان</button>
+      <button class="studio-tab" data-tab="privacy">حریم خصوصی</button>
+      <button class="studio-tab" data-tab="logout">خروج از حساب</button>
+    </div>
+
+    <!-- ثبت‌نام و ورود -->
+    <div class="studio-pane active" id="pane-auth">
+      <div class="form-row"><label>ایمیل</label><input type="email" placeholder="name@example.com"></div>
+      <div class="form-row"><label>رمز عبور</label><input type="password" placeholder="••••••••"></div>
+      <div class="form-row"><label>تأیید ایمیل (در صورت ثبت‌نام)</label><input type="email" placeholder="تکرار ایمیل"></div>
+      <button class="btn-gold" style="margin-top:4px;">ورود / ثبت‌نام</button>
+      <button class="btn-ghost" style="margin-top:8px;">بازیابی رمز عبور</button>
+      <div class="privacy-note">
+        <i class="fa-solid fa-shield-heart"></i>
+        اطلاعات شخصی کاربران، به‌خصوص کاربران نوجوان، نباید بدون ضرورت جمع‌آوری یا عمومی شوند.
+      </div>
+    </div>
+
+    <!-- تاریخچه فعالیت -->
+    <div class="studio-pane" id="pane-activity">
+      <div class="setting-row"><div><h4>اجرای شبیه‌ساز واپاشی</h4><p>۲ ساعت پیش</p></div></div>
+      <div class="setting-row"><div><h4>مطالعه مقاله ساختار اتم</h4><p>دیروز</p></div></div>
+      <div class="setting-row"><div><h4>بازدید از اطلس جهانی</h4><p>۳ روز پیش</p></div></div>
+    </div>
+
+    <!-- تاریخچه آزمون‌ها -->
+    <div class="studio-pane" id="pane-exams">
+      <div class="setting-row"><div><h4>آزمون مبانی اتم</h4><p>نمره ۹۲٪</p></div></div>
+      <div class="setting-row"><div><h4>آزمون واپاشی رادیواکتیو</h4><p>نمره ۸۵٪</p></div></div>
+    </div>
+
+    <!-- افتخارات -->
+    <div class="studio-pane" id="pane-achieve">
+      <div class="setting-row"><div><h4>🏅 کاوشگر تازه‌کار</h4><p>تکمیل اولین شبیه‌سازی</p></div></div>
+      <div class="setting-row"><div><h4>⭐ دقت بالا</h4><p>نمره بالای ۹۰٪</p></div></div>
+      <div class="setting-row"><div><h4>🔥 زنجیره ۷ روزه</h4><p>۷ روز فعالیت متوالی</p></div></div>
+    </div>
+
+    <!-- مطالب ذخیره‌شده -->
+    <div class="studio-pane" id="pane-saved">
+      <div class="setting-row"><div><h4>راهنمای نیمه‌عمر و واپاشی</h4><p>مقاله آموزشی</p></div></div>
+      <div class="setting-row"><div><h4>جدول ایزوتوپ‌های پرکاربرد</h4><p>داده علمی</p></div></div>
+    </div>
+
+    <!-- تنظیمات اعلان -->
+    <div class="studio-pane" id="pane-notify">
+      <div class="setting-row"><div><h4>اعلان‌های درون‌برنامه‌ای</h4><p>نمایش پیام‌های مهم</p></div></div>
+      <div class="setting-row"><div><h4>یادآوری آزمون‌ها</h4><p>اطلاع‌رسانی زمان آزمون</p></div></div>
+      <div class="setting-row"><div><h4>خبرنامه علمی</h4><p>خلاصه مقالات هفتگی</p></div></div>
+    </div>
+
+    <!-- حریم خصوصی -->
+    <div class="studio-pane" id="pane-privacy">
+      <div class="setting-row"><div><h4>نمایش پروفایل عمومی</h4><p>امکان مشاهده توسط دیگران</p></div></div>
+      <div class="setting-row"><div><h4>اشتراک آمار ناشناس</h4><p>بهبود پلتفرم</p></div></div>
+      <div class="privacy-note">
+        <i class="fa-solid fa-shield-heart"></i>
+        اطلاعات شخصی کاربران، به‌خصوص کاربران نوجوان، نباید بدون ضرورت جمع‌آوری یا عمومی شوند.
+      </div>
+    </div>
+
+    <!-- خروج از حساب -->
+    <div class="studio-pane" id="pane-logout">
+      <div class="setting-row"><div><h4>خروج از حساب فعلی</h4><p>پایان نشست این دستگاه</p></div></div>
+      <div class="setting-row"><div><h4>خروج از همه نشست‌ها</h4><p>خروج از تمام دستگاه‌ها</p></div></div>
+      <div style="margin-top:12px;">
+        <button class="btn-danger">خروج از حساب</button>
+        <button class="btn-danger">خروج از همه نشست‌ها</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <script>
 /* ============================================================
-   نمودار واپاشی داشبورد راست
+   MODAL OPEN/CLOSE + TABS
+============================================================ */
+const modal = document.getElementById('studioModal');
+document.getElementById('openLogin').onclick = () => modal.classList.add('open');
+document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('open'); });
+
+const tabs = document.querySelectorAll('.studio-tab');
+const panes = document.querySelectorAll('.studio-pane');
+tabs.forEach(t => {
+  t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panes.forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('pane-' + t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   MINI DECAY CHART (داشبورد راست)
 ============================================================ */
 const decayCtx = document.getElementById('decayMiniChart').getContext('2d');
-
-const gradient = decayCtx.createLinearGradient(0, 0, 0, 115);
-gradient.addColorStop(0, 'rgba(0, 210, 200, 0.35)');
-gradient.addColorStop(1, 'rgba(0, 210, 200, 0.0)');
+const gradient = decayCtx.createLinearGradient(0, 0, 0, 118);
+gradient.addColorStop(0, 'rgba(0,216,198,.35)');
+gradient.addColorStop(1, 'rgba(0,216,198,0)');
 
 new Chart(decayCtx, {
   type: 'line',
   data: {
-    labels: ['0', '2', '4', '6', '8', '10', '12', '14', '16', '18', '20'],
+    labels: ['0','2','4','6','8','10','12','14','16','18','20'],
     datasets: [{
-      data: [100, 82, 67, 55, 45, 37, 30, 25, 20, 17, 14],
-      borderColor: '#00d2c8',
+      data: [100,82,67,55,45,37,30,25,20,17,14],
+      borderColor: '#00d8c6',
       backgroundColor: gradient,
-      borderWidth: 2.5,
-      fill: true,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5,
-      pointHoverBackgroundColor: '#ffd36e'
+      borderWidth: 2.5, fill: true, tension: .4,
+      pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: '#ffd87a'
     }]
   },
   options: {
-    responsive: true,
-    maintainAspectRatio: false,
+    responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: {
       x: { display: false },
-      y: {
-        min: 0,
-        max: 100,
-        ticks: {
-          color: '#6c8686',
-          font: { size: 9, family: 'Vazirmatn' },
-          stepSize: 50
-        },
-        grid: { color: 'rgba(255,255,255,0.06)' }
-      }
+      y: { min: 0, max: 100, ticks: { color: '#6c8686', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.06)' } }
     }
   }
 });
 
 /* ============================================================
-   رسم مینیاتوری کارت‌های پایین (اتم، کره، آزمایشگاه)
+   MINI CANVAS ANIMATIONS (۳ کارت تصویری پایین)
 ============================================================ */
 // ۱) اتم نئونی
-(function drawAtomMini() {
-  const c = document.getElementById('atomMini1');
+(function drawAtomMini(){
+  const c = document.getElementById('cvAtom');
   const ctx = c.getContext('2d');
   let t = 0;
-
-  function loop() {
+  function loop(){
     t += 0.02;
-    ctx.clearRect(0, 0, c.width, c.height);
-    const cx = c.width / 2, cy = c.height / 2;
-
-    // مدارها
-    [0, 1.1, 2.2].forEach((rot, i) => {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rot + t * 0.2);
-      ctx.strokeStyle = i === 1 ? 'rgba(234,185,76,0.7)' : 'rgba(0,210,200,0.65)';
+    ctx.clearRect(0,0,c.width,c.height);
+    const cx = c.width/2, cy = c.height/2;
+    [0,1.1,2.2].forEach((rot,i)=>{
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot + t*0.2);
+      ctx.strokeStyle = i===1 ? 'rgba(234,185,76,.7)' : 'rgba(0,216,198,.65)';
       ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 55, 20, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0,0,55,20,0,0,Math.PI*2); ctx.stroke();
       ctx.restore();
     });
-
-    // هسته
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 16);
-    g.addColorStop(0, '#fff');
-    g.addColorStop(0.4, '#ffd36e');
-    g.addColorStop(1, 'rgba(234,185,76,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
-    ctx.fill();
-
+    const g = ctx.createRadialGradient(cx,cy,0,cx,cy,16);
+    g.addColorStop(0,'#fff'); g.addColorStop(.4,'#ffd87a'); g.addColorStop(1,'rgba(234,185,76,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,16,0,Math.PI*2); ctx.fill();
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
 // ۲) کره جهانی
-(function drawGlobeMini() {
-  const c = document.getElementById('globeMini');
+(function drawGlobeMini(){
+  const c = document.getElementById('cvGlobe');
   const ctx = c.getContext('2d');
   let t = 0;
-
-  function loop() {
+  function loop(){
     t += 0.015;
-    ctx.clearRect(0, 0, c.width, c.height);
-    const cx = c.width / 2, cy = c.height / 2;
-
-    // کره
-    const g = ctx.createRadialGradient(cx, cy, 5, cx, cy, 48);
-    g.addColorStop(0, 'rgba(0,210,200,0.55)');
-    g.addColorStop(0.6, 'rgba(0,120,160,0.35)');
-    g.addColorStop(1, 'rgba(4,14,20,0.9)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
-    ctx.fill();
-
-    // خطوط عرض جغرافیایی
-    ctx.strokeStyle = 'rgba(0,210,200,0.45)';
-    ctx.lineWidth = 0.9;
-    for (let i = -2; i <= 2; i++) {
+    ctx.clearRect(0,0,c.width,c.height);
+    const cx = c.width/2, cy = c.height/2;
+    const g = ctx.createRadialGradient(cx,cy,5,cx,cy,48);
+    g.addColorStop(0,'rgba(0,216,198,.55)');
+    g.addColorStop(.6,'rgba(0,120,160,.35)');
+    g.addColorStop(1,'rgba(4,14,20,.9)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,48,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,216,198,.45)'; ctx.lineWidth = .9;
+    for(let i=-2;i<=2;i++){
       ctx.beginPath();
-      ctx.ellipse(cx, cy + i * 16, 48 * Math.cos(i * 0.4), 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx,cy+i*16,48*Math.cos(i*0.4),6,0,0,Math.PI*2);
       ctx.stroke();
     }
-    // قوس‌های چرخان
-    ctx.strokeStyle = 'rgba(234,185,76,0.55)';
-    for (let i = 0; i < 3; i++) {
+    ctx.strokeStyle = 'rgba(234,185,76,.55)';
+    for(let i=0;i<3;i++){
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 48, 18, t + i * 1.2, 0, Math.PI * 2);
+      ctx.ellipse(cx,cy,48,18,t+i*1.2,0,Math.PI*2);
       ctx.stroke();
     }
-
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
 // ۳) آزمایشگاه/پلاسما
-(function drawLabMini() {
-  const c = document.getElementById('labMini');
+(function drawLabMini(){
+  const c = document.getElementById('cvLab');
   const ctx = c.getContext('2d');
   let t = 0;
-
-  function loop() {
+  function loop(){
     t += 0.025;
-    ctx.clearRect(0, 0, c.width, c.height);
-    const cx = c.width / 2, cy = c.height / 2;
-
-    // هاله آبی مرکزی
-    const pulse = 1 + Math.sin(t * 2) * 0.08;
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 42 * pulse);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)');
-    g.addColorStop(0.35, 'rgba(0,210,200,0.7)');
-    g.addColorStop(1, 'rgba(0,90,140,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 42 * pulse, 0, Math.PI * 2);
-    ctx.fill();
-
-    // حلقه‌های تکنولوژیک
-    ctx.strokeStyle = 'rgba(234,185,76,0.6)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 34 + Math.sin(t) * 3, 0, Math.PI * 2);
-    ctx.stroke();
-
+    ctx.clearRect(0,0,c.width,c.height);
+    const cx = c.width/2, cy = c.height/2;
+    const pulse = 1 + Math.sin(t*2)*0.08;
+    const g = ctx.createRadialGradient(cx,cy,0,cx,cy,42*pulse);
+    g.addColorStop(0,'rgba(255,255,255,.95)');
+    g.addColorStop(.35,'rgba(0,216,198,.7)');
+    g.addColorStop(1,'rgba(0,90,140,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,42*pulse,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(234,185,76,.6)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx,cy,34+Math.sin(t)*3,0,Math.PI*2); ctx.stroke();
     requestAnimationFrame(loop);
   }
   loop();
 })();
-
-/* ============================================================
-   کلیک روی کارت‌های پایین و دکمه‌ها (افکت زنده)
-============================================================ */
-document.querySelectorAll('.mini-glass-card, .visual-card, .quick-link').forEach(el => {
-  el.addEventListener('click', () => {
-    el.style.transform = 'scale(0.97)';
-    setTimeout(() => el.style.transform = '', 180);
-  });
-});
 </script>
 </body>
 </html>
