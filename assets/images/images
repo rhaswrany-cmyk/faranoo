@@ -1,1 +1,22 @@
-<img src="assets/images/farano-hero.jpg" alt="FARANO Nuclear Science">
+
+<section class="farano-gallery">
+  <img src="assets/images/farano-hero.jpg" alt="FARANO Hero">
+
+  <img src="assets/images/farano-logo.png" alt="FARANO Logo">
+
+  <img src="assets/images/atom-physics.jpg" alt="Atom Physics">
+
+  <img src="assets/images/nuclear-energy.jpg" alt="Nuclear Energy">
+
+  <img src="assets/images/research-lab.jpg" alt="Research Laboratory">
+
+  <img src="assets/images/virtual-lab.jpg" alt="Virtual Laboratory">
+
+  <img src="assets/images/nuclear-plant.jpg" alt="Nuclear Plant">
+
+  <img src="assets/images/world-energy.jpg" alt="World Energy">
+
+  <img src="assets/images/radiation-science.jpg" alt="Radiation Science">
+
+  <img src="assets/images/farano-background.jpg" alt="FARANO Background">
+</section>
